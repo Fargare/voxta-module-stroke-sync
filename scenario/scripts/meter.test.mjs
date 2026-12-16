@@ -7,7 +7,7 @@ const source = readFileSync(new URL("./meter.js", import.meta.url), "utf8")
   .replace('import { chat } from "@voxta";', "const chat = globalThis.chat;");
 let copies = 0;
 
-async function open(link = "ready", ui = "en") {
+async function open(link = "ready", ui = "en", more = {}) {
   const listeners = {}, timers = new Map(), vars = {};
   let handle = 0;
   const chat = {
@@ -56,7 +56,8 @@ async function open(link = "ready", ui = "en") {
     screen: { ja: screen("ja-"), en: screen("") },
     talk: { cum: "IN", cumOut: "OUT", cumAgain: "IN2", cumOutAgain: "OUT2",
       reactAgain: { 30: "a30", 60: "a60", 80: "a80" },
-      react: { 30: "r30", 60: "r60", 80: "r80" } },
+      react: { 30: "r30", 60: "r60", 80: "r80" }, ...more.talk },
+    solo: more.solo,
   });
   if (ui) chat.setFlag("toy_ui_" + ui);
   chat.fire("init");
@@ -286,4 +287,18 @@ test("the module sets the step of the buttons and the strength of the voice", as
   assert.equal(chat.meter(), 35);
   up(chat, 3); // past the end stays at the end
   assert.equal(chat.meter(), 100);
+});
+
+test("alone, only he climaxes, and the note says where", async () => {
+  const chat = await open("ready", "en", { solo: true, talk: { cumMouth: "MOUTH", cumMouthAgain: "MOUTH2" } });
+  chat.setFlag("toy_mouth");
+  for (let i = 0; i < 10; i++) chat.press("toy_btn_limit_up");
+  assert.deepEqual(chat.notes, ["MOUTH"]);
+  assert.match(chat.contexts.toy_meter, /He has just climaxed\./);
+  assert.doesNotMatch(chat.contexts.toy_meter, /together/);
+  chat.press("toy_btn_limit_down");
+  assert.match(chat.contexts.toy_meter, /already climaxed once/);
+  chat.setFlag("!toy_mouth");
+  chat.press("toy_btn_limit_up");
+  assert.deepEqual(chat.notes, ["MOUTH", "IN2"]);
 });

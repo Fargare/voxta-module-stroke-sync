@@ -1,0 +1,49 @@
+{
+  "buttons": {
+    "start_hand": "🖐 Mano",
+    "start_mouth": "👄 Boca",
+    "let_go": "🌙 Soltar",
+    "pat": "🥰 Acariciarle el pelo"
+  },
+  "notes": {
+    "start_hand": "({{ user }} toma la mano de {{ char }} y hace que lo rodee con ella. Ella empieza a masturbarlo despacio.)",
+    "start_mouth": "({{ user }} acerca con suavidad la cabeza de {{ char }}, y ella se lo mete en la boca. Empieza a moverse despacio.)",
+    "to_hand": "({{ user }} le pide que siga con la mano. {{ char }} lo deja salir de su boca y continúa con la mano al mismo ritmo.)",
+    "to_mouth": "({{ user }} le pide que use la boca. {{ char }} se inclina, se lo mete en la boca y continúa al mismo ritmo.)",
+    "let_go": "({{ user }} ya tiene suficiente por ahora, y {{ char }} lo suelta. Ella sigue arrodillada entre sus piernas.)",
+    "toy_stop": "({{ user }} le pide a {{ char }} que pare un momento, y ella se queda quieta.)",
+    "toy_slow": "({{ user }} le pide a {{ char }} que lo haga lento y profundo.)",
+    "toy_medium": "({{ user }} le pide a {{ char }} un ritmo constante.)",
+    "toy_fast": "({{ user }} le pide a {{ char }} que vaya más rápido.)",
+    "toy_intense": "({{ user }} ya no aguanta más y le suplica a {{ char }} que vaya tan rápido como pueda.)",
+    "toy_wave": "({{ user }} le pide a {{ char }} que varíe el ritmo en oleadas: rápido, luego lento, luego rápido otra vez.)",
+    "toy_edging": "({{ user }} le pide a {{ char }} que lo lleve hasta el borde del orgasmo y se detenga, una y otra vez.)",
+    "pat": "({{ user }} le acaricia el pelo a {{ char }} con ternura.)",
+    "climax": "({{ user }} llega al límite y se corre en la mano de {{ char }}. Ella lo sujeta con suavidad hasta que termina. El movimiento se detiene.)",
+    "climax_mouth": "({{ user }} llega al límite y se corre en la boca de {{ char }}. Ella no se aparta hasta que termina. El movimiento se detiene.)",
+    "climax_outside": "(Antes incluso de que {{ char }} lo toque, la provocación por sí sola es demasiado, y {{ user }} se corre delante de sus ojos.)",
+    "climax_again": "(Todavía sensible por la vez anterior, {{ user }} se corre otra vez en la mano de {{ char }}, con más fuerza que antes. El movimiento se detiene.)",
+    "climax_mouth_again": "(Todavía sensible por la vez anterior, {{ user }} se corre otra vez en la boca de {{ char }}, con más fuerza que antes. El movimiento se detiene.)",
+    "climax_outside_again": "({{ user }} sigue tan sensible por la vez anterior que le basta con la provocación, y se corre una vez más delante de los ojos de {{ char }}.)"
+  },
+  "react": {
+    "30": "({{ user }} empieza a sentir mucho placer. Reacciona a ello.)",
+    "60": "({{ user }} se acerca al orgasmo. Reacciona a ello.)",
+    "80": "({{ user }} está al borde del orgasmo, conteniéndose desesperadamente. Reacciona a ello.)"
+  },
+  "react_again": {
+    "30": "({{ user }} ya se ha corrido antes, y su cuerpo sensible vuelve a sentir placer. Reacciona a ello teniendo presente ese orgasmo anterior.)",
+    "60": "({{ user }} ya se ha corrido antes, y se acerca de nuevo al orgasmo. Reacciona a ello teniendo presente ese orgasmo anterior.)",
+    "80": "({{ user }} ya se ha corrido antes, y está otra vez al borde, conteniéndose desesperadamente. Reacciona a ello teniendo presente ese orgasmo anterior.)"
+  },
+  "window": {
+    "notInserted": "aún no te toca (está arrodillada frente a ti)",
+    "pulledOut": "te ha soltado (está arrodillada frente a ti)",
+    "hint": "Al llegar a 100 te corres y el movimiento se detiene",
+    "recovering": "Te has corrido. Recuperación: {0} s"
+  },
+  "paces": {
+    "toy_riding": "sube lento, baja rápido",
+    "toy_squeeze": "apretando fuerte"
+  }
+}

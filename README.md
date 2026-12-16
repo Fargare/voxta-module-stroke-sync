@@ -8,8 +8,10 @@
 <img src="Voxta.Modules.StrokeSync/Assets/logo.svg" width="128" alt="Stroke Sync logo">
 
 A [Voxta](https://voxta.ai/) module that moves a stroker (The Handy and others) in step with your chat, through
-[Intiface Central](https://intiface.com/central/). It comes with a scenario, **Stroker Play with Intiface**, that works
-with any character.
+[Intiface Central](https://intiface.com/central/). It comes with two scenarios that work with any character:
+
+- **Stroker Play with Intiface**: she rides you in the cowgirl position
+- **Stroker Play with Intiface (HJ & BJ)**: she kneels in front of you and uses her hand or her mouth
 
 **Adults only.** Do not use this if you are under 18.
 
@@ -17,7 +19,8 @@ with any character.
 
 - The AI picks one of 16 motions (slow, fast, edging...) to match the character's replies, and the device follows
 - Buttons in the chat change the motion too, and the character reacts when you press one
-- One climax meter for both of you, moved by buttons or by what you say. At 100 you come together and the device stops
+- A climax meter, moved by buttons or by what you say. At 100 you come and the device stops. In the cowgirl scenario she
+  comes with you; in HJ & BJ the meter is yours alone
 - If the device cannot move, the meter window says why
 
 Buttons and the meter come in English, Japanese, German, Spanish, French, Korean, Russian and Simplified Chinese.
@@ -31,12 +34,12 @@ Buttons and the meter come in English, Japanese, German, Spanish, French, Korean
 ## Setup
 
 1. **Install the module.** Press **Install in Voxta** above, or add `Fargare/voxta-module-stroke-sync` in
-   **Add Modules → Module Registries** and install Stroke Sync from there. The scenario is added to your library.
+   **Add Modules → Module Registries** and install Stroke Sync from there. The scenarios are added to your library.
    Voxta warns that this is third-party code, because it has not reviewed the module
 2. **Start Intiface Central**, press **Start Server** and connect your stroker
 3. **Turn it on for the character.** Edit the character, open the **Augmentations** tab and add **Stroke Sync**.
    Each character needs this once
-4. **Start a new chat** with that character and the scenario **Stroker Play with Intiface**
+4. **Start a new chat** with that character and one of the two scenarios
 
 The chat opens in the **Stage** view by itself, because the meter window shows only there. You can switch to another view
 from the chat header. If you close the meter window with its **×**, it comes back when you start a new chat.
@@ -46,6 +49,8 @@ To try the chat without moving anything, set **Device** to **Test mode** in the 
 The device moves slowly to the top when the chat starts. That is the starting position.
 
 ## How to play
+
+### Stroker Play with Intiface
 
 The character is straddling you, but you are not inside her yet. That happens when she wants it (the AI reads it from her
 reply) or when you press **🍆 Insert**. Then the motion starts. The device going up and down matches her hips rising and
@@ -63,6 +68,22 @@ sinking.
 **The meter** also follows what you say, when you say it plainly: "feels good", "I'm close", "wait", "I'm coming". She
 reacts as it passes 30, 60 and 80. At 100 you come together and the device rests for a while. After that you can go on,
 and she remembers that it is not the first time.
+
+### Stroker Play with Intiface (HJ & BJ)
+
+You sit on a chair and she kneels in front of you, not touching you yet. She starts when she wants to, or when you press
+**🖐 Hand** or **👄 Mouth**. The device going up and down matches her strokes: up is the tip, down is the base.
+
+The motion buttons, ➕ ➖ and 💦 work as above. These are different:
+
+| Button | When | What it does |
+|---|---|---|
+| 🖐 Hand, 👄 Mouth | before she starts | Starts the motion, slowly |
+| 🖐 Hand or 👄 Mouth | while she is at it | Switches to the other one at the same pace. She may also switch by herself |
+| 🥰 Stroke her hair | always | She reacts; the motion stays the same |
+| 🌙 Let go | while resting after a climax | Back to the start, with the device at the top |
+
+Her voice sounds muffled while her mouth is moving on you. When she holds still, and after you come, it is normal.
 
 ## Settings
 
@@ -118,7 +139,7 @@ Needs the .NET SDK in `global.json`, plus Python and Node.js for the scenario.
 ```
 dotnet build Voxta.Modules.StrokeSync
 dotnet test tests/Voxta.Modules.StrokeSync.Tests
-node --test scenario/scripts/meter.test.mjs
+node --test scenario/scripts/meter.test.mjs scenario/scripts/voice.test.mjs
 ```
 
 To try a build, add the `Voxta.Modules.StrokeSync` folder under **Module Sources → Local development modules**.
@@ -126,14 +147,17 @@ To try a build, add the `Voxta.Modules.StrokeSync` folder under **Module Sources
 | Where | What |
 |---|---|
 | `Voxta.Modules.StrokeSync/Assets/actions.json` | The motions |
-| `scenario/lang/` | All texts, one file per language |
+| `scenario/lang/` | The texts, one file per language |
+| `scenario/lang-hand-mouth/` | The texts that differ in HJ & BJ |
 | `scenario/scripts/meter.js` | The climax meter |
-| `scenario/thumbnail.svg` | The source of `thumbnail.png`, the scenario's picture |
-| `scenario/build_scenario.py` | Builds the scenario |
-| `scenario/pack.py` | Packs it for the module, with the help of a spare Voxta |
+| `scenario/scripts/voice.js` | The muffled voice in HJ & BJ |
+| `scenario/thumbnail*.svg` | The sources of the `.png` beside them, the pictures of the scenarios |
+| `scenario/build_scenario.py` | Builds both scenarios |
+| `scenario/hand_mouth.py` | What differs in HJ & BJ |
+| `scenario/pack.py` | Packs them for the module, with the help of a spare Voxta |
 
-After a change to the scenario or the motions, raise `version` in `module.json`, then run `build_scenario.py`, `pack.py`
-and the build, in that order. Voxta only updates the scenario when the version changes.
+After a change to a scenario or the motions, raise `version` in `module.json`, then run `build_scenario.py`, `pack.py`
+and the build, in that order. Voxta only updates a scenario when the version changes.
 
 **Translations:** English, German, Spanish, French, Korean, Russian and Chinese were written by an AI and not checked by native
 speakers. Corrections are welcome.

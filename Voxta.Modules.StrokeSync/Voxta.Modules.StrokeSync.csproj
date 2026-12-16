@@ -23,6 +23,7 @@
         <EmbeddedResource Include="Assets\logo.svg" />
         <!-- Written by scenario/build_scenario.py, then scenario/pack.py -->
         <EmbeddedResource Include="Assets\StrokerPlay.voxpak" LogicalName="StrokerPlay.voxpak" WithCulture="false" />
+        <EmbeddedResource Include="Assets\StrokerPlayHandMouth.voxpak" LogicalName="StrokerPlayHandMouth.voxpak" WithCulture="false" />
     </ItemGroup>
 
 </Project>

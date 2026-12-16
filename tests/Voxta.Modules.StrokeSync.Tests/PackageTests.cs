@@ -42,7 +42,7 @@ public class PackageTests
     }
 
     [Fact]
-    public async Task InstallingDeploysThePackageForThatAccount()
+    public async Task InstallingDeploysThePackagesForThatAccount()
     {
         var user = Guid.NewGuid();
         var deployed = 0;
@@ -61,7 +61,7 @@ public class PackageTests
 
         await new ServiceInstallationProvider(deployer).ConfigureModuleAsync(auth, null!, reporter, default);
 
-        Assert.Equal(1, deployed);
+        Assert.Equal(2, deployed);
     }
 
     [Theory]
@@ -103,21 +103,25 @@ public class PackageTests
             Assert.Contains($"{name}: {{ from: {f.Min}, to: {f.Max}, by: {f.Step}, or: {f.DefaultValue} }}", script);
     }
 
-    [Fact]
-    public void TheScenarioHasEveryLanguageOfTheSettings()
+    [Theory]
+    [InlineData("StrokerPlay")]
+    [InlineData("StrokerPlayHandMouth")]
+    public void TheScenarioHasEveryLanguageOfTheSettings(string name)
     {
-        var json = File.ReadAllText(Path.Combine(Root, "scenario", "out", "StrokerPlay.json"));
+        var json = File.ReadAllText(Path.Combine(Root, "scenario", "out", name + ".json"));
         var buttons = JsonNode.Parse(json)!["Events"]!.AsArray().Select(e => e!["Description"]!.ToString()).ToArray();
         Assert.Equal(Directory.GetFiles(Path.Combine(Root, "scenario", "lang")).Length, ModuleConfigurationProvider.Language.Choices!.Length - 1);
         foreach (var choice in ModuleConfigurationProvider.Language.Choices!.Where(c => c.Value != ModuleConfigurationProvider.LanguageAuto))
             Assert.All(buttons, b => Assert.Contains($"has_flag \"toy_ui_{choice.Value}\"", b));
     }
 
-    [Fact]
-    public void TheScenarioFitsTheModuleAndIsPacked()
+    [Theory]
+    [InlineData("StrokerPlay", "index,meter", 17, 26, 23)]
+    [InlineData("StrokerPlayHandMouth", "index,meter,voice", 22, 29, 43)]
+    public void TheScenarioFitsTheModuleAndIsPacked(string name, string scripts, int events, int actions, int contexts)
     {
-        var json = File.ReadAllText(Path.Combine(Root, "scenario", "out", "StrokerPlay.json"));
-        var packed = JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "scenario", "out", "packed.json")))!;
+        var json = File.ReadAllText(Path.Combine(Root, "scenario", "out", name + ".json"));
+        var packed = JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "scenario", "out", "packed.json")))![name]!;
         Assert.Equal(packed["scenario"]!.ToString(), Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(json))));
 
         var options = new JsonSerializerOptions(VoxtaJsonSerializer.CreateSerializeOptions()) { PropertyNameCaseInsensitive = true };
@@ -131,11 +135,11 @@ public class PackageTests
             Assert.Equal(version, scenario.Version);
             Assert.Equal(new Guid("53958f45-47be-40d1-d2eb-dd5b476769fa"), scenario.ParentId);
             Assert.Equal(ExplicitContentLevels.Allowed, scenario.ExplicitContent);
-            Assert.Equal(["index", "meter"], scenario.SharedScripts!.Select(s => s.Name));
+            Assert.Equal(scripts.Split(','), scenario.SharedScripts!.Select(s => s.Name));
             Assert.All(scenario.SharedScripts!, s => Assert.Contains("@voxta", s.Content));
-            Assert.Equal(17, scenario.Events!.Length);
-            Assert.Equal(26, scenario.Actions!.Length);
-            Assert.Equal(23, scenario.Contexts!.Length);
+            Assert.Equal(events, scenario.Events!.Length);
+            Assert.Equal(actions, scenario.Actions!.Length);
+            Assert.Equal(contexts, scenario.Contexts!.Length);
             Assert.All(scenario.Events, e => Assert.Equal(FunctionTiming.Button, e.Timing));
             Assert.Equal(FunctionTiming.AfterAssistantMessage, scenario.Actions.Single(a => a.Name == "toy_fast").Timing);
             Assert.Equal("toy_inserted && !toy_spent", scenario.Actions.Single(a => a.Name == "toy_fast").FlagsFilter);

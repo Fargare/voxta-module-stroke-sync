@@ -1,1 +1,10 @@
-{"scenario": "e5c0f09453d6a26c4cb9a4eb689e496c150548be306073ec17673056c5502b1d", "thumbnail": "6d19d1ae64cd62562cd6396183a3aebd43e9aafbf5e548514e307f25684755b1"}
+{
+  "StrokerPlay": {
+    "scenario": "94431bf450ca2dd1c9624c55ee91bd9c3bc218688e03e9c0e2c13b0f2f9cecc3",
+    "files": "fdb42f53b2ad1693e1b03eac3249882a602af84eec7ef6e09e72133b9f1d2497"
+  },
+  "StrokerPlayHandMouth": {
+    "scenario": "826b8a839a98826d8cbe43dfa853a7a0e4b65c0165b81eeb32261d075f0ac4ce",
+    "files": "1e3c18a976cdcef71c6aea0577d764511e92cbd7100ad97fc3c5c9106b09e72c"
+  }
+}

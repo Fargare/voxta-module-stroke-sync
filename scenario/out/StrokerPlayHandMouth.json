@@ -1,0 +1,1957 @@
+{
+  "ParentId": "53958f45-47be-40d1-d2eb-dd5b476769fa",
+  "Client": "Voxta.Talk",
+  "AppConfiguration": {
+    "Voxta.Talk": {
+      "view": "stage"
+    }
+  },
+  "Creator": "fargare",
+  "Description": "Requires Intiface Central and the Stroke Sync module. Play with a stroker (The Handy, etc.) and any character. She kneels in front of you and uses her hand or her mouth.",
+  "Variables": [],
+  "SharedScripts": [
+    {
+      "Name": "index",
+      "Content": "import \"./voice\";\nimport { chat } from \"@voxta\";\nimport \"../base/index\"; // the default Voxta UI scenario (avatars, expressions)\nimport { startMeter } from \"./meter\";\n\nconst meter = {\n  \"screen\": {\n    \"de\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"Erregung\",\n      \"status\": \"Status\",\n      \"pace\": \"Bewegung\",\n      \"notInserted\": \"noch keine Berührung (sie kniet vor dir)\",\n      \"pulledOut\": \"losgelassen (sie kniet vor dir)\",\n      \"hint\": \"Bei 100 kommst du, und die Bewegung stoppt\",\n      \"recovering\": \"Du bist gekommen. Erholung: {0} s\",\n      \"link\": {\n        \"label\": \"Gerät\",\n        \"missing\": \"Stroke Sync läuft nicht. Füge es im Tab „Augmentations“ des Charakters hinzu und starte dann einen neuen Chat\",\n        \"noserver\": \"Keine Verbindung zu Intiface. Öffne Intiface Central und starte den Server\",\n        \"nodevice\": \"Mit Intiface ist kein Stroker verbunden. Prüfe, ob das Gerät eingeschaltet und verbunden ist\",\n        \"test\": \"Testmodus: Das Gerät bewegt sich nicht. Wähle in den Moduleinstellungen unter „Device“ Intiface aus, um es zu nutzen\",\n        \"taken\": \"Ein anderer Chat nutzt das Gerät. Um es hier zu nutzen, schließe diesen Chat und öffne ihn erneut\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"gestoppt\",\n        \"toypace_toy_tease\": \"Necken an der Spitze\",\n        \"toypace_toy_tip\": \"schnell an der Spitze\",\n        \"toypace_toy_slow\": \"langsam und tief\",\n        \"toypace_toy_deep_slow\": \"sehr langsam, volle Länge\",\n        \"toypace_toy_base\": \"tief an der Wurzel\",\n        \"toypace_toy_medium\": \"gleichmäßig\",\n        \"toypace_toy_riding\": \"langsam hoch, schnell runter\",\n        \"toypace_toy_wave\": \"Wellen\",\n        \"toypace_toy_pulse\": \"schnell und langsam im Wechsel\",\n        \"toypace_toy_build_up\": \"schneller werdend\",\n        \"toypace_toy_fast\": \"schnell\",\n        \"toypace_toy_edging\": \"Edging\",\n        \"toypace_toy_playful\": \"verspielt\",\n        \"toypace_toy_intense\": \"heftig\",\n        \"toypace_toy_squeeze\": \"fest umschlossen\",\n        \"toypace_toy_climax\": \"Höhepunkt\",\n        \"toypace_toy_afterglow\": \"Nachglühen\"\n      }\n    },\n    \"en\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"Climax\",\n      \"status\": \"Status\",\n      \"pace\": \"Motion\",\n      \"notInserted\": \"not touching yet (she is kneeling in front of you)\",\n      \"pulledOut\": \"let go (she is kneeling in front of you)\",\n      \"hint\": \"At 100 you come and the motion stops\",\n      \"recovering\": \"You came. Recovering: {0}s\",\n      \"link\": {\n        \"label\": \"Device\",\n        \"missing\": \"Stroke Sync is not running. Add it in the character's Augmentations tab, then start a new chat\",\n        \"noserver\": \"Cannot connect to Intiface. Open Intiface Central and start its server\",\n        \"nodevice\": \"No stroker is connected to Intiface. Check that the device is on and connected\",\n        \"test\": \"Test mode: the device does not move. To use it, choose Intiface under Device in the module settings\",\n        \"taken\": \"Another chat is using the device. To use it here, close this chat and open it again\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"stopped\",\n        \"toypace_toy_tease\": \"teasing the tip\",\n        \"toypace_toy_tip\": \"quick tip strokes\",\n        \"toypace_toy_slow\": \"slow and deep\",\n        \"toypace_toy_deep_slow\": \"very slow, full length\",\n        \"toypace_toy_base\": \"deep at the base\",\n        \"toypace_toy_medium\": \"steady\",\n        \"toypace_toy_riding\": \"slow up, quick down\",\n        \"toypace_toy_wave\": \"waves\",\n        \"toypace_toy_pulse\": \"fast/slow bursts\",\n        \"toypace_toy_build_up\": \"building up\",\n        \"toypace_toy_fast\": \"fast\",\n        \"toypace_toy_edging\": \"edging\",\n        \"toypace_toy_playful\": \"playful\",\n        \"toypace_toy_intense\": \"intense\",\n        \"toypace_toy_squeeze\": \"squeezing tight\",\n        \"toypace_toy_climax\": \"climax\",\n        \"toypace_toy_afterglow\": \"afterglow\"\n      }\n    },\n    \"es\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"Placer\",\n      \"status\": \"Estado\",\n      \"pace\": \"Movimiento\",\n      \"notInserted\": \"aún no te toca (está arrodillada frente a ti)\",\n      \"pulledOut\": \"te ha soltado (está arrodillada frente a ti)\",\n      \"hint\": \"Al llegar a 100 te corres y el movimiento se detiene\",\n      \"recovering\": \"Te has corrido. Recuperación: {0} s\",\n      \"link\": {\n        \"label\": \"Dispositivo\",\n        \"missing\": \"Stroke Sync no está activo. Añádelo en la pestaña Augmentations del personaje y empieza un chat nuevo\",\n        \"noserver\": \"No se puede conectar con Intiface. Abre Intiface Central e inicia su servidor\",\n        \"nodevice\": \"No hay ningún stroker conectado a Intiface. Comprueba que el dispositivo esté encendido y conectado\",\n        \"test\": \"Modo de prueba: el dispositivo no se mueve. Para usarlo, elige Intiface en Device, en los ajustes del módulo\",\n        \"taken\": \"Otro chat está usando el dispositivo. Para usarlo aquí, cierra este chat y vuelve a abrirlo\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"parado\",\n        \"toypace_toy_tease\": \"provocando la punta\",\n        \"toypace_toy_tip\": \"rápido en la punta\",\n        \"toypace_toy_slow\": \"lento y profundo\",\n        \"toypace_toy_deep_slow\": \"muy lento, recorrido completo\",\n        \"toypace_toy_base\": \"profundo en la base\",\n        \"toypace_toy_medium\": \"constante\",\n        \"toypace_toy_riding\": \"sube lento, baja rápido\",\n        \"toypace_toy_wave\": \"olas\",\n        \"toypace_toy_pulse\": \"ráfagas rápidas y lentas\",\n        \"toypace_toy_build_up\": \"cada vez más rápido\",\n        \"toypace_toy_fast\": \"rápido\",\n        \"toypace_toy_edging\": \"edging\",\n        \"toypace_toy_playful\": \"caprichoso\",\n        \"toypace_toy_intense\": \"intenso\",\n        \"toypace_toy_squeeze\": \"apretando fuerte\",\n        \"toypace_toy_climax\": \"orgasmo\",\n        \"toypace_toy_afterglow\": \"después del orgasmo\"\n      }\n    },\n    \"fr\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"Plaisir\",\n      \"status\": \"État\",\n      \"pace\": \"Mouvement\",\n      \"notInserted\": \"elle ne te touche pas encore (à genoux devant toi)\",\n      \"pulledOut\": \"elle t'a lâché (à genoux devant toi)\",\n      \"hint\": \"À 100, tu jouis et le mouvement s'arrête\",\n      \"recovering\": \"Tu as joui. Récupération : {0} s\",\n      \"link\": {\n        \"label\": \"Appareil\",\n        \"missing\": \"Stroke Sync n'est pas actif. Ajoute-le dans l'onglet Augmentations du personnage, puis commence une nouvelle discussion\",\n        \"noserver\": \"Connexion à Intiface impossible. Ouvre Intiface Central et démarre son serveur\",\n        \"nodevice\": \"Aucun stroker n'est connecté à Intiface. Vérifie que l'appareil est allumé et connecté\",\n        \"test\": \"Mode test : l'appareil ne bouge pas. Pour l'utiliser, choisis Intiface sous Device dans les réglages du module\",\n        \"taken\": \"Une autre discussion utilise l'appareil. Pour l'utiliser ici, ferme cette discussion et rouvre-la\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"à l'arrêt\",\n        \"toypace_toy_tease\": \"taquine le bout\",\n        \"toypace_toy_tip\": \"rapide sur le bout\",\n        \"toypace_toy_slow\": \"lent et profond\",\n        \"toypace_toy_deep_slow\": \"très lent, sur toute la longueur\",\n        \"toypace_toy_base\": \"profond, à la base\",\n        \"toypace_toy_medium\": \"régulier\",\n        \"toypace_toy_riding\": \"monte lentement, descend vite\",\n        \"toypace_toy_wave\": \"vagues\",\n        \"toypace_toy_pulse\": \"alternance rapide et lente\",\n        \"toypace_toy_build_up\": \"de plus en plus vite\",\n        \"toypace_toy_fast\": \"rapide\",\n        \"toypace_toy_edging\": \"edging\",\n        \"toypace_toy_playful\": \"capricieux\",\n        \"toypace_toy_intense\": \"intense\",\n        \"toypace_toy_squeeze\": \"bien serré\",\n        \"toypace_toy_climax\": \"orgasme\",\n        \"toypace_toy_afterglow\": \"après l'orgasme\"\n      }\n    },\n    \"ja\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"限界\",\n      \"status\": \"状態\",\n      \"pace\": \"今の動き\",\n      \"notInserted\": \"まだ触れていない（前に膝をついている）\",\n      \"pulledOut\": \"離したあと（前に膝をついている）\",\n      \"hint\": \"100 であなたがイって止まります\",\n      \"recovering\": \"イきました。回復まで {0} 秒\",\n      \"link\": {\n        \"label\": \"デバイス\",\n        \"missing\": \"Stroke Sync が動いていません。キャラクターの Augmentations タブで追加し、新しいチャットを始めてください\",\n        \"noserver\": \"Intiface に接続できません。Intiface Central を起動し、サーバーを開始してください\",\n        \"nodevice\": \"Intiface にストローカーがつながっていません。デバイスの電源と接続を確認してください\",\n        \"test\": \"テストモードなのでデバイスは動きません。動かすにはモジュール設定の Device で Intiface を選んでください\",\n        \"taken\": \"別のチャットがデバイスを使っています。ここで使うには、このチャットを開き直してください\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"止まっている\",\n        \"toypace_toy_tease\": \"先端で焦らす\",\n        \"toypace_toy_tip\": \"先端だけ小刻み\",\n        \"toypace_toy_slow\": \"ゆっくり深く\",\n        \"toypace_toy_deep_slow\": \"とてもゆっくり全体\",\n        \"toypace_toy_base\": \"根元で深く\",\n        \"toypace_toy_medium\": \"普通\",\n        \"toypace_toy_riding\": \"ゆっくり上げて速く下げる\",\n        \"toypace_toy_wave\": \"波\",\n        \"toypace_toy_pulse\": \"速い・遅いのくり返し\",\n        \"toypace_toy_build_up\": \"だんだん速く\",\n        \"toypace_toy_fast\": \"速く\",\n        \"toypace_toy_edging\": \"寸止め\",\n        \"toypace_toy_playful\": \"気まぐれ\",\n        \"toypace_toy_intense\": \"激しく\",\n        \"toypace_toy_squeeze\": \"きつく締め付け\",\n        \"toypace_toy_climax\": \"絶頂\",\n        \"toypace_toy_afterglow\": \"余韻\"\n      }\n    },\n    \"ko\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"절정도\",\n      \"status\": \"상태\",\n      \"pace\": \"현재 움직임\",\n      \"notInserted\": \"아직 만지지 않음 (앞에 무릎을 꿇고 있음)\",\n      \"pulledOut\": \"놓은 상태 (앞에 무릎을 꿇고 있음)\",\n      \"hint\": \"100이 되면 당신이 절정에 이르고 움직임이 멈춥니다\",\n      \"recovering\": \"절정에 올랐습니다. 회복까지 {0}초\",\n      \"link\": {\n        \"label\": \"기기\",\n        \"missing\": \"Stroke Sync가 실행되고 있지 않습니다. 캐릭터의 Augmentations 탭에서 추가한 뒤 새 채팅을 시작하세요\",\n        \"noserver\": \"Intiface에 연결할 수 없습니다. Intiface Central을 열고 서버를 시작하세요\",\n        \"nodevice\": \"Intiface에 연결된 스트로커가 없습니다. 기기의 전원과 연결을 확인하세요\",\n        \"test\": \"테스트 모드라서 기기가 움직이지 않습니다. 사용하려면 모듈 설정의 Device에서 Intiface를 선택하세요\",\n        \"taken\": \"다른 채팅이 기기를 사용 중입니다. 여기서 사용하려면 이 채팅을 닫았다가 다시 여세요\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"멈춤\",\n        \"toypace_toy_tease\": \"끝만 애태우기\",\n        \"toypace_toy_tip\": \"끝만 빠르게\",\n        \"toypace_toy_slow\": \"천천히 깊게\",\n        \"toypace_toy_deep_slow\": \"아주 천천히 전체\",\n        \"toypace_toy_base\": \"뿌리에서 깊게\",\n        \"toypace_toy_medium\": \"보통\",\n        \"toypace_toy_riding\": \"천천히 올리고 빠르게 내리기\",\n        \"toypace_toy_wave\": \"파도\",\n        \"toypace_toy_pulse\": \"빠름과 느림 반복\",\n        \"toypace_toy_build_up\": \"점점 빠르게\",\n        \"toypace_toy_fast\": \"빠르게\",\n        \"toypace_toy_edging\": \"절정 직전에 멈춤\",\n        \"toypace_toy_playful\": \"변덕스럽게\",\n        \"toypace_toy_intense\": \"격렬하게\",\n        \"toypace_toy_squeeze\": \"꽉 조이기\",\n        \"toypace_toy_climax\": \"절정\",\n        \"toypace_toy_afterglow\": \"여운\"\n      }\n    },\n    \"ru\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"Возбуждение\",\n      \"status\": \"Статус\",\n      \"pace\": \"Движение\",\n      \"notInserted\": \"ещё не касается вас (стоит перед вами на коленях)\",\n      \"pulledOut\": \"отпустила (стоит перед вами на коленях)\",\n      \"hint\": \"На 100 вы кончаете, и движение прекращается\",\n      \"recovering\": \"Вы кончили. Восстановление: {0} с\",\n      \"link\": {\n        \"label\": \"Устройство\",\n        \"missing\": \"Stroke Sync не работает. Добавьте его на вкладке Augmentations персонажа и начните новый чат\",\n        \"noserver\": \"Нет связи с Intiface. Откройте Intiface Central и запустите сервер\",\n        \"nodevice\": \"К Intiface не подключён строкер. Проверьте, что устройство включено и подключено\",\n        \"test\": \"Тестовый режим: устройство не двигается. Чтобы использовать его, выберите Intiface в поле Device в настройках модуля\",\n        \"taken\": \"Устройство занято другим чатом. Чтобы использовать его здесь, закройте этот чат и откройте снова\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"остановлено\",\n        \"toypace_toy_tease\": \"дразнит кончик\",\n        \"toypace_toy_tip\": \"быстро, только кончик\",\n        \"toypace_toy_slow\": \"медленно и глубоко\",\n        \"toypace_toy_deep_slow\": \"очень медленно, на всю длину\",\n        \"toypace_toy_base\": \"глубоко у основания\",\n        \"toypace_toy_medium\": \"ровно\",\n        \"toypace_toy_riding\": \"медленно вверх, резко вниз\",\n        \"toypace_toy_wave\": \"волны\",\n        \"toypace_toy_pulse\": \"то быстро, то медленно\",\n        \"toypace_toy_build_up\": \"всё быстрее\",\n        \"toypace_toy_fast\": \"быстро\",\n        \"toypace_toy_edging\": \"на грани\",\n        \"toypace_toy_playful\": \"игриво\",\n        \"toypace_toy_intense\": \"жёстко\",\n        \"toypace_toy_squeeze\": \"крепко сжимая\",\n        \"toypace_toy_climax\": \"оргазм\",\n        \"toypace_toy_afterglow\": \"послевкусие\"\n      }\n    },\n    \"zh\": {\n      \"title\": \"Stroke Sync\",\n      \"meter\": \"快感\",\n      \"status\": \"状态\",\n      \"pace\": \"当前动作\",\n      \"notInserted\": \"尚未触碰（她跪在你面前）\",\n      \"pulledOut\": \"已松开（她跪在你面前）\",\n      \"hint\": \"到 100 时你会高潮，动作停止\",\n      \"recovering\": \"你高潮了。恢复还需 {0} 秒\",\n      \"link\": {\n        \"label\": \"设备\",\n        \"missing\": \"Stroke Sync 没有运行。请在角色的 Augmentations 标签页中添加，然后开始新的聊天\",\n        \"noserver\": \"无法连接 Intiface。请打开 Intiface Central 并启动服务器\",\n        \"nodevice\": \"Intiface 没有连接活塞类设备。请检查设备的电源和连接\",\n        \"test\": \"当前为测试模式，设备不会动。要使用设备，请在模块设置的 Device 中选择 Intiface\",\n        \"taken\": \"另一个聊天正在使用设备。要在这里使用，请关闭并重新打开此聊天\"\n      },\n      \"paces\": {\n        \"toypace_toy_stop\": \"停止\",\n        \"toypace_toy_tease\": \"在顶端挑逗\",\n        \"toypace_toy_tip\": \"顶端快速小幅\",\n        \"toypace_toy_slow\": \"缓慢深入\",\n        \"toypace_toy_deep_slow\": \"极慢全程\",\n        \"toypace_toy_base\": \"根部深处\",\n        \"toypace_toy_medium\": \"匀速\",\n        \"toypace_toy_riding\": \"慢慢上提，快速落下\",\n        \"toypace_toy_wave\": \"波浪\",\n        \"toypace_toy_pulse\": \"快慢交替\",\n        \"toypace_toy_build_up\": \"逐渐加快\",\n        \"toypace_toy_fast\": \"快速\",\n        \"toypace_toy_edging\": \"寸止\",\n        \"toypace_toy_playful\": \"随心所欲\",\n        \"toypace_toy_intense\": \"激烈\",\n        \"toypace_toy_squeeze\": \"紧紧夹住\",\n        \"toypace_toy_climax\": \"高潮\",\n        \"toypace_toy_afterglow\": \"余韵\"\n      }\n    }\n  },\n  \"talk\": {\n    \"cum\": \"{{ if lang == \\\"de\\\" }}({{ user }} erreicht seine Grenze und kommt in {{ char }}s Hand. Sie hält ihn sanft fest, bis es vorbei ist. Die Bewegung hört auf.){{ else if lang == \\\"es\\\" }}({{ user }} llega al límite y se corre en la mano de {{ char }}. Ella lo sujeta con suavidad hasta que termina. El movimiento se detiene.){{ else if lang == \\\"fr\\\" }}({{ user }} atteint sa limite et jouit dans la main de {{ char }}. Elle le tient doucement jusqu'à la fin. Le mouvement s'arrête.){{ else if lang == \\\"ja\\\" }}（{{ user }}は限界を迎え、{{ char }}の手の中で射精した。{{ char }}は終わるまで優しく握っていた。動きが止まった）{{ else if lang == \\\"ko\\\" }}({{ user }}은(는) 한계에 다다라 {{ char }}의 손 안에 사정했다. {{ char }}은(는) 끝날 때까지 부드럽게 쥐고 있었다. 움직임이 멈췄다.){{ else if lang == \\\"ru\\\" }}({{ user }} достигает предела и кончает {{ char }} в руку. Она нежно держит его, пока всё не закончится. Движение прекращается.){{ else if lang == \\\"zh\\\" }}（{{ user }}到达了极限，射在了{{ char }}的手里。她一直温柔地握着，直到结束。动作停了下来。）{{ else }}({{ user }} reaches his limit and comes in {{ char }}'s hand. She holds him gently until it is over. The motion stops.){{ end }}\",\n    \"cumAgain\": \"{{ if lang == \\\"de\\\" }}(Noch empfindlich vom letzten Mal, kommt {{ user }} ein weiteres Mal in {{ char }}s Hand, heftiger als zuvor. Die Bewegung hört auf.){{ else if lang == \\\"es\\\" }}(Todavía sensible por la vez anterior, {{ user }} se corre otra vez en la mano de {{ char }}, con más fuerza que antes. El movimiento se detiene.){{ else if lang == \\\"fr\\\" }}(Encore sensible de la fois précédente, {{ user }} jouit une nouvelle fois dans la main de {{ char }}, plus fort qu'avant. Le mouvement s'arrête.){{ else if lang == \\\"ja\\\" }}（さっきの余韻が残る敏感な体のまま、{{ user }}は{{ char }}の手の中で、さっき以上に激しくもう一度射精した。動きが止まった）{{ else if lang == \\\"ko\\\" }}(조금 전의 여운이 남은 민감한 몸 그대로, {{ user }}은(는) {{ char }}의 손 안에 아까보다 더 격렬하게 다시 한번 사정했다. 움직임이 멈췄다.){{ else if lang == \\\"ru\\\" }}(Тело ещё чувствительно после прошлого раза, и {{ user }} снова кончает {{ char }} в руку, сильнее, чем раньше. Движение прекращается.){{ else if lang == \\\"zh\\\" }}（身体还残留着刚才的余韵，格外敏感，{{ user }}再次射在了{{ char }}的手里，比刚才更加猛烈。动作停了下来。）{{ else }}(Still sensitive from the last time, {{ user }} comes once more in {{ char }}'s hand, harder than before. The motion stops.){{ end }}\",\n    \"cumMouth\": \"{{ if lang == \\\"de\\\" }}({{ user }} erreicht seine Grenze und kommt in {{ char }}s Mund. Sie lässt ihn nicht los, bis es vorbei ist. Die Bewegung hört auf.){{ else if lang == \\\"es\\\" }}({{ user }} llega al límite y se corre en la boca de {{ char }}. Ella no se aparta hasta que termina. El movimiento se detiene.){{ else if lang == \\\"fr\\\" }}({{ user }} atteint sa limite et jouit dans la bouche de {{ char }}. Elle reste sur lui jusqu'à la fin. Le mouvement s'arrête.){{ else if lang == \\\"ja\\\" }}（{{ user }}は限界を迎え、{{ char }}の口の中で射精した。{{ char }}は終わるまで口を離さなかった。動きが止まった）{{ else if lang == \\\"ko\\\" }}({{ user }}은(는) 한계에 다다라 {{ char }}의 입안에 사정했다. {{ char }}은(는) 끝날 때까지 입을 떼지 않았다. 움직임이 멈췄다.){{ else if lang == \\\"ru\\\" }}({{ user }} достигает предела и кончает {{ char }} в рот. Она не отстраняется, пока всё не закончится. Движение прекращается.){{ else if lang == \\\"zh\\\" }}（{{ user }}到达了极限，射在了{{ char }}的嘴里。她直到结束都没有松口。动作停了下来。）{{ else }}({{ user }} reaches his limit and comes in {{ char }}'s mouth. She stays with him until it is over. The motion stops.){{ end }}\",\n    \"cumMouthAgain\": \"{{ if lang == \\\"de\\\" }}(Noch empfindlich vom letzten Mal, kommt {{ user }} ein weiteres Mal in {{ char }}s Mund, heftiger als zuvor. Die Bewegung hört auf.){{ else if lang == \\\"es\\\" }}(Todavía sensible por la vez anterior, {{ user }} se corre otra vez en la boca de {{ char }}, con más fuerza que antes. El movimiento se detiene.){{ else if lang == \\\"fr\\\" }}(Encore sensible de la fois précédente, {{ user }} jouit une nouvelle fois dans la bouche de {{ char }}, plus fort qu'avant. Le mouvement s'arrête.){{ else if lang == \\\"ja\\\" }}（さっきの余韻が残る敏感な体のまま、{{ user }}は{{ char }}の口の中で、さっき以上に激しくもう一度射精した。動きが止まった）{{ else if lang == \\\"ko\\\" }}(조금 전의 여운이 남은 민감한 몸 그대로, {{ user }}은(는) {{ char }}의 입안에 아까보다 더 격렬하게 다시 한번 사정했다. 움직임이 멈췄다.){{ else if lang == \\\"ru\\\" }}(Тело ещё чувствительно после прошлого раза, и {{ user }} снова кончает {{ char }} в рот, сильнее, чем раньше. Движение прекращается.){{ else if lang == \\\"zh\\\" }}（身体还残留着刚才的余韵，格外敏感，{{ user }}再次射在了{{ char }}的嘴里，比刚才更加猛烈。动作停了下来。）{{ else }}(Still sensitive from the last time, {{ user }} comes once more in {{ char }}'s mouth, harder than before. The motion stops.){{ end }}\",\n    \"cumOut\": \"{{ if lang == \\\"de\\\" }}(Noch bevor {{ char }} ihn überhaupt berührt hat, ist allein das Necken zu viel, und {{ user }} kommt direkt vor ihren Augen.){{ else if lang == \\\"es\\\" }}(Antes incluso de que {{ char }} lo toque, la provocación por sí sola es demasiado, y {{ user }} se corre delante de sus ojos.){{ else if lang == \\\"fr\\\" }}(Avant même que {{ char }} l'ait touché, la provocation suffit à le faire basculer, et {{ user }} jouit sous ses yeux.){{ else if lang == \\\"ja\\\" }}（まだ触れてもいないのに、焦らされただけで{{ user }}は限界を迎え、{{ char }}の目の前で射精した）{{ else if lang == \\\"ko\\\" }}(아직 손도 대지 않았는데, 애태우는 것만으로 {{ user }}은(는) 한계에 다다라 {{ char }}의 눈앞에서 사정했다.){{ else if lang == \\\"ru\\\" }}({{ char }} ещё даже не прикоснулась к нему, но одного поддразнивания оказывается слишком много, и {{ user }} кончает прямо у неё на глазах.){{ else if lang == \\\"zh\\\" }}（明明还没有碰到他，光是被挑逗，{{ user }}就到达了极限，在{{ char }}眼前射了出来。）{{ else }}(Before {{ char }} has even touched him, the teasing alone is too much, and {{ user }} comes in front of her eyes.){{ end }}\",\n    \"cumOutAgain\": \"{{ if lang == \\\"de\\\" }}({{ user }} ist vom letzten Mal noch so empfindlich, dass allein das Necken genügt: Er kommt noch einmal direkt vor {{ char }}s Augen.){{ else if lang == \\\"es\\\" }}({{ user }} sigue tan sensible por la vez anterior que le basta con la provocación, y se corre una vez más delante de los ojos de {{ char }}.){{ else if lang == \\\"fr\\\" }}({{ user }} est encore si sensible de la fois précédente que la provocation suffit : il jouit encore une fois sous les yeux de {{ char }}.){{ else if lang == \\\"ja\\\" }}（さっきの余韻が残る敏感な体は、焦らされただけでまた限界を迎えた。{{ user }}は{{ char }}の目の前で、もう一度射精した）{{ else if lang == \\\"ko\\\" }}(조금 전의 여운이 남은 민감한 몸은 애태우는 것만으로 또다시 한계에 다다랐다. {{ user }}은(는) {{ char }}의 눈앞에서 다시 한번 사정했다.){{ else if lang == \\\"ru\\\" }}(Тело ещё так чувствительно после прошлого раза, что хватает одного поддразнивания: {{ user }} ещё раз кончает на глазах у {{ char }}.){{ else if lang == \\\"zh\\\" }}（身体还残留着刚才的余韵，格外敏感，光是被挑逗就又一次到达了极限。{{ user }}在{{ char }}眼前再次射了出来。）{{ else }}(Still so sensitive from the last time that the teasing alone is enough, {{ user }} comes once more in front of {{ char }}'s eyes.){{ end }}\",\n    \"react\": {\n      \"30\": \"{{ if lang == \\\"de\\\" }}({{ user }} spürt es jetzt richtig. Reagiere darauf.){{ else if lang == \\\"es\\\" }}({{ user }} empieza a sentir mucho placer. Reacciona a ello.){{ else if lang == \\\"fr\\\" }}(Le plaisir monte vraiment chez {{ user }}. Réagis-y.){{ else if lang == \\\"ja\\\" }}（{{ user }}はかなり気持ちよくなってきた。その様子を受けて反応する）{{ else if lang == \\\"ko\\\" }}({{ user }}은(는) 꽤 기분이 좋아지기 시작했다. 그 모습에 반응한다.){{ else if lang == \\\"ru\\\" }}({{ user }} чувствует, как ему становится по-настоящему хорошо. Отреагируй на это.){{ else if lang == \\\"zh\\\" }}（{{ user }}开始觉得相当舒服了。请对此作出反应。）{{ else }}({{ user }} is really starting to feel it. React to it.){{ end }}\",\n      \"60\": \"{{ if lang == \\\"de\\\" }}({{ user }} nähert sich dem Höhepunkt. Reagiere darauf.){{ else if lang == \\\"es\\\" }}({{ user }} se acerca al orgasmo. Reacciona a ello.){{ else if lang == \\\"fr\\\" }}({{ user }} approche de l'orgasme. Réagis-y.){{ else if lang == \\\"ja\\\" }}（{{ user }}は絶頂が近づいてきた。その様子を受けて反応する）{{ else if lang == \\\"ko\\\" }}({{ user }}은(는) 절정에 가까워지고 있다. 그 모습에 반응한다.){{ else if lang == \\\"ru\\\" }}({{ user }} приближается к оргазму. Отреагируй на это.){{ else if lang == \\\"zh\\\" }}（{{ user }}快要接近高潮了。请对此作出反应。）{{ else }}({{ user }} is getting close to climax. React to it.){{ end }}\",\n      \"80\": \"{{ if lang == \\\"de\\\" }}({{ user }} ist kurz davor zu kommen und hält sich verzweifelt zurück. Reagiere darauf.){{ else if lang == \\\"es\\\" }}({{ user }} está al borde del orgasmo, conteniéndose desesperadamente. Reacciona a ello.){{ else if lang == \\\"fr\\\" }}({{ user }} est au bord de l'orgasme et se retient désespérément. Réagis-y.){{ else if lang == \\\"ja\\\" }}（{{ user }}はもうイく寸前で、必死にこらえている。その様子を受けて反応する）{{ else if lang == \\\"ko\\\" }}({{ user }}은(는) 절정 직전이라 필사적으로 참고 있다. 그 모습에 반응한다.){{ else if lang == \\\"ru\\\" }}({{ user }} на самой грани и отчаянно сдерживается. Отреагируй на это.){{ else if lang == \\\"zh\\\" }}（{{ user }}已经到了高潮边缘，正在拼命忍耐。请对此作出反应。）{{ else }}({{ user }} is right on the edge, desperately holding back. React to it.){{ end }}\"\n    },\n    \"reactAgain\": {\n      \"30\": \"{{ if lang == \\\"de\\\" }}({{ user }} ist vorhin schon gekommen, und sein empfindlicher Körper spürt es jetzt wieder. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.){{ else if lang == \\\"es\\\" }}({{ user }} ya se ha corrido antes, y su cuerpo sensible vuelve a sentir placer. Reacciona a ello teniendo presente ese orgasmo anterior.){{ else if lang == \\\"fr\\\" }}({{ user }} a déjà joui tout à l'heure, et le plaisir remonte dans son corps sensible. Réagis-y en gardant à l'esprit l'orgasme précédent.){{ else if lang == \\\"ja\\\" }}（すでに一度イった{{ user }}の敏感な体が、また気持ちよくなってきた。さっきイったことを踏まえて反応する）{{ else if lang == \\\"ko\\\" }}(이미 한 번 절정을 맞은 {{ user }}의 민감해진 몸이 다시 달아오르기 시작했다. 조금 전의 절정을 염두에 두고 반응한다.){{ else if lang == \\\"ru\\\" }}({{ user }} уже кончил раньше, и его чувствительному телу снова становится хорошо. Отреагируй на это, помня о прошлом оргазме.){{ else if lang == \\\"zh\\\" }}（{{ user }}之前已经高潮过一次，敏感的身体又开始觉得舒服了。请记着刚才的高潮，对此作出反应。）{{ else }}({{ user }} has already come once, and his sensitive body is starting to feel it again. React to it, with that in mind.){{ end }}\",\n      \"60\": \"{{ if lang == \\\"de\\\" }}({{ user }} ist vorhin schon gekommen und nähert sich nun wieder dem Höhepunkt. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.){{ else if lang == \\\"es\\\" }}({{ user }} ya se ha corrido antes, y se acerca de nuevo al orgasmo. Reacciona a ello teniendo presente ese orgasmo anterior.){{ else if lang == \\\"fr\\\" }}({{ user }} a déjà joui tout à l'heure et approche à nouveau de l'orgasme. Réagis-y en gardant à l'esprit l'orgasme précédent.){{ else if lang == \\\"ja\\\" }}（すでにイったあとなのに、{{ user }}はまた絶頂が近づいてきた。さっきイったことを踏まえて反応する）{{ else if lang == \\\"ko\\\" }}(이미 절정을 맞았는데도 {{ user }}은(는) 다시 절정에 가까워지고 있다. 조금 전의 절정을 염두에 두고 반응한다.){{ else if lang == \\\"ru\\\" }}({{ user }} уже кончил раньше и снова приближается к оргазму. Отреагируй на это, помня о прошлом оргазме.){{ else if lang == \\\"zh\\\" }}（{{ user }}之前已经高潮过，现在又快要接近高潮了。请记着刚才的高潮，对此作出反应。）{{ else }}({{ user }} has already come before, and is getting close to climax again. React to it, with that in mind.){{ end }}\",\n      \"80\": \"{{ if lang == \\\"de\\\" }}({{ user }} ist vorhin schon gekommen, steht nun wieder kurz davor und hält sich verzweifelt zurück. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.){{ else if lang == \\\"es\\\" }}({{ user }} ya se ha corrido antes, y está otra vez al borde, conteniéndose desesperadamente. Reacciona a ello teniendo presente ese orgasmo anterior.){{ else if lang == \\\"fr\\\" }}({{ user }} a déjà joui tout à l'heure et se trouve à nouveau au bord de l'orgasme, se retenant désespérément. Réagis-y en gardant à l'esprit l'orgasme précédent.){{ else if lang == \\\"ja\\\" }}（すでにイったあとなのに、{{ user }}はまたイく寸前で、必死にこらえている。さっきイったことを踏まえて反応する）{{ else if lang == \\\"ko\\\" }}(이미 절정을 맞았는데도 {{ user }}은(는) 다시 절정 직전이라 필사적으로 참고 있다. 조금 전의 절정을 염두에 두고 반응한다.){{ else if lang == \\\"ru\\\" }}({{ user }} уже кончил раньше, снова на самой грани и отчаянно сдерживается. Отреагируй на это, помня о прошлом оргазме.){{ else if lang == \\\"zh\\\" }}（{{ user }}之前已经高潮过，现在又到了高潮边缘，正在拼命忍耐。请记着刚才的高潮，对此作出反应。）{{ else }}({{ user }} has already come before, and is right on the edge again, desperately holding back. React to it, with that in mind.){{ end }}\"\n    }\n  },\n  \"stopFlags\": [\n    \"toypace_toy_stop\",\n    \"!toypace_toy_tease\",\n    \"!toypace_toy_tip\",\n    \"!toypace_toy_slow\",\n    \"!toypace_toy_deep_slow\",\n    \"!toypace_toy_base\",\n    \"!toypace_toy_medium\",\n    \"!toypace_toy_riding\",\n    \"!toypace_toy_wave\",\n    \"!toypace_toy_pulse\",\n    \"!toypace_toy_build_up\",\n    \"!toypace_toy_fast\",\n    \"!toypace_toy_edging\",\n    \"!toypace_toy_playful\",\n    \"!toypace_toy_intense\",\n    \"!toypace_toy_squeeze\",\n    \"!toypace_toy_climax\",\n    \"!toypace_toy_afterglow\"\n  ],\n  \"solo\": true\n};\n\n// Always begin stopped, with nothing left over from the last time.\nfunction begin() {\n  chat.setFlags(\"toy_scenario\", \"!toy_reply\", ...meter.stopFlags);\n}\nchat.addEventListener(\"init\", begin);\n// Only a new chat: a resumed one keeps its position, and the meter window closed if the user closed it.\nchat.addEventListener(\"start\", () => {\n  chat.setFlags(\"!toy_inserted\", \"!toy_out\", \"!toy_mouth\");\n  chat.appTrigger(\"ShowHud\"); // the app remembers the window's X for every later chat\n});\n\nstartMeter(meter);\n"
+    },
+    {
+      "Name": "meter",
+      "Content": "// The shared climax meter (0-100). It lives here, in the chat variable toy_meter, so that Voxta can draw it.\n// The module never sees the number: it only holds the device still while the flag toy_spent is set, and asks the\n// character for a reply when the flag toy_reply is set.\n// toy_climaxes counts how often they came in this chat. It stays when the chat is reopened.\nimport { chat } from \"@voxta\";\n\nexport const REACT_AT = [30, 60, 80];\nconst REACT_DELAY = 1.5;\nconst REACT_MAX_WAIT = 30;\nconst LINK_WAIT = 10; // seconds the module gets to report, and then to connect\n\n// Set by the module. Without any of them it is not in this chat: the character does not have it turned on.\nconst LINK = \"toy_link_\";\nconst UI = \"toy_ui_\"; // + language of the screen, set by the module from its settings\nconst UI_WAIT = 3; // seconds the window waits for it, not to show up in one language and switch to another\nconst FALLBACK = \"en\";\n// Numbers from the module's settings. It sets a flag for each, the name and the number: toy_rest_60. The sliders there\n// have the same limits and steps. \"or\" is for a chat without the module.\nconst SETTINGS = {\n  toy_rest_: { from: 10, to: 600, by: 10, or: 60 }, // seconds they recover after a climax\n  toy_step_: { from: 5, to: 50, by: 5, or: 10 }, // what ➕ and ➖ add and take\n  toy_voice_: { from: 0, to: 300, by: 50, or: 100 }, // strength of what the user says, in %\n};\nconst MISSING = \"toy_missing\"; // shows a button that says so in the character's language, which this window cannot know\nconst LINKS = [\"connecting\", \"ready\", \"test\", \"noserver\", \"nodevice\", \"taken\"];\n\nconst BUTTONS = { toy_btn_limit_up: 1, toy_btn_limit_down: -1 }; // times the step\nconst VOICE = { toy_limit_up: 5, toy_limit_close: 15, toy_limit_down: -10 };\n\nfunction setting(name) {\n  const { from, to, by, or } = SETTINGS[name];\n  for (let n = from; n <= to; n += by) if (chat.hasFlag(name + n)) return n;\n  return or;\n}\n\n// screen: language -> texts of the window, with paces: flag of each motion -> its name\n// talk: what goes into the conversation, as templates that follow the character's language\n// solo: the meter is his alone; she only brings him there\nexport function startMeter({ screen, talk, stopFlags, solo = false }) {\n  const state = { generating: false, speaking: false, reactTo: 0, reactTimer: null, recoverTimer: null, recoverAt: 0, pace: \"\", linkFrom: 0, drawn: \"\" };\n  const value = () => chat.get(\"toy_meter\", 0);\n  const climaxes = () => chat.get(\"toy_climaxes\", 0);\n  const times = (n) => (n === 1 ? \"once\" : n === 2 ? \"twice\" : `${n} times`);\n\n  const language = () => Object.keys(screen).find((l) => chat.hasFlag(UI + l));\n\n  function pace(text) {\n    state.pace = Object.keys(text.paces).find((f) => chat.hasFlag(f)) ?? state.pace; // between two motions: the last one\n    if (!chat.hasFlag(\"toy_inserted\")) return chat.hasFlag(\"toy_out\") ? text.pulledOut : text.notInserted;\n    return text.paces[state.pace] ?? \"\";\n  }\n\n  // What keeps the device from moving, or \"\".\n  function warning(text) {\n    const link = LINKS.find((l) => chat.hasFlag(LINK + l));\n    if (link === \"ready\") return \"\";\n    if (link && link !== \"connecting\") return text.link[link];\n    if (chat.time - state.linkFrom < LINK_WAIT) return \"\";\n    if (link) return text.link.noserver;\n    return text.link.missing;\n  }\n\n  function soloContext(v) {\n    const before = climaxes() - (v >= 100 ? 1 : 0); // without the one that is happening now\n    const now =\n      v >= 100\n        ? `He has just climaxed${before > 0 ? ` AGAIN: he had already come ${times(before)} earlier in this same encounter` : \"\"}. ` +\n          \"The device has stopped; he is spent and oversensitive, and needs a little time to recover before anything starts again.\"\n        : v >= 80 ? \"He is on the very edge, barely holding back; a little more and he will come.\"\n        : v >= 60 ? \"He is getting close to climax.\"\n        : v >= 30 ? \"He is clearly aroused and feeling it.\"\n        : \"He is still far from his limit.\";\n    return `The user's climax meter is ${v}/100; at 100 he climaxes. It is his alone: she does not climax with him, but she ` +\n      `notices every sign of it and enjoys what she does to him. ${now} Her words and reactions must match this meter. ` +\n      \"She may tease, slow down to make it last, or finish him off.\" +\n      (before > 0 && v < 100\n        ? ` IMPORTANT: he has already climaxed ${times(before)} earlier in this same encounter, rested, and they went on. ` +\n          \"Both remember it, and he is still sensitive from it. Never treat it as the first time.\"\n        : \"\");\n  }\n\n  function context(v) {\n    if (solo) return soloContext(v);\n    const before = climaxes() - (v >= 100 ? 1 : 0); // without the one that is happening now\n    let now;\n    if (v >= 100 && before > 0)\n      now = `They have just climaxed together AGAIN: they had already come ${times(before)} earlier in this same encounter, ` +\n        `so this makes ${before + 1}. The device has stopped; both are even more spent and oversensitive than the last ` +\n        \"time, and need a little time to recover before anything starts again.\";\n    else if (v >= 100)\n      now = \"They have just climaxed together: he came at the same moment she came (the meter hit 100). The device has \" +\n        \"stopped; both are spent, trembling in the afterglow, and need a little time to recover before anything starts again.\";\n    else if (v >= 80) now = \"Both are on the very edge, barely holding back; a little more and they will come together.\";\n    else if (v >= 60) now = \"Both are getting close to climax.\";\n    else if (v >= 30) now = \"Both are clearly aroused and feeling it.\";\n    else now = \"Both are still far from their limit.\";\n    return `The shared climax meter is ${v}/100. The user and the character are always in sync: their arousal rises ` +\n      `together and at 100 they climax at the same time. ${now} Her voice, breathing and reactions must match this ` +\n      \"meter. She may tease, slow down to make it last, or push both of them over the edge.\" +\n      (before > 0\n        ? ` IMPORTANT: they have already climaxed together ${times(before)} earlier in this same encounter, rested, and ` +\n          \"went on. Both of them remember it. She must talk and react with that in mind: their bodies are still \" +\n          \"sensitive from it, and building up or coming now is doing it AGAIN. Never treat it as the first time.\"\n        : \"\");\n  }\n\n  // What the window shows besides the meter.\n  function view() {\n    const text = screen[language() ?? FALLBACK];\n    return { text, pace: pace(text), warning: warning(text) };\n  }\n\n  const missing = () => !LINKS.some((l) => chat.hasFlag(LINK + l)) && chat.time - state.linkFrom >= LINK_WAIT;\n\n  function draw() {\n    if (!language() && chat.time - state.linkFrom < UI_WAIT) return; // watch() draws it\n    const v = value();\n    const now = view();\n    const text = now.text;\n    state.drawn = JSON.stringify(now);\n    const left = Math.max(0, Math.ceil(state.recoverAt - chat.time));\n    chat.appTrigger(\"SetHud\", {\n      title: text.title,\n      sections: [\n        {\n          type: \"bars\", label: text.meter, icon: \"💓\", showWhenCollapsed: true,\n          items: [{\n            label: text.meter, icon: v >= 100 ? \"💦\" : \"💓\", value: v, max: 100,\n            color: v >= 80 ? \"#e5484d\" : v >= 60 ? \"#f76b15\" : v >= 30 ? \"#e54d9e\" : \"#8e8ce6\",\n          }],\n        },\n        { type: \"badge\", label: text.pace, items: [{ label: `${text.pace}: ${now.pace}`, icon: \"🎵\" }] },\n        { type: \"badge\", label: text.status, items: [{ label: v >= 100 ? text.recovering.replace(\"{0}\", left) : text.hint }] },\n        ...(now.warning ? [{\n          type: \"badge\", label: text.link.label, showWhenCollapsed: true,\n          items: [{ label: now.warning, icon: \"⚠️\", color: \"#f76b15\", tooltip: now.warning }],\n        }] : []),\n      ],\n    });\n  }\n\n  function write(v) {\n    chat.set(\"toy_meter\", v);\n    chat.setContext(\"toy_meter\", context(v));\n    draw();\n  }\n\n  function cancelRecovery() {\n    if (state.recoverTimer !== null) chat.clearInterval(state.recoverTimer);\n    state.recoverTimer = null;\n  }\n\n  function recoveryTick() {\n    if (chat.time < state.recoverAt) {\n      draw();\n      return;\n    }\n    set(0, \"recover\");\n  }\n\n  function react() {\n    state.reactTimer = null;\n    const v = value();\n    const at = state.reactTo;\n    if (!at || v >= 100) return;\n    if ((state.generating || state.speaking) && state.waited < REACT_MAX_WAIT) { // let her finish\n      state.waited += 1;\n      state.reactTimer = chat.setTimeout(react, 1);\n      return;\n    }\n    state.reactTo = 0;\n    chat.secret((climaxes() > 0 ? talk.reactAgain : talk.react)[at]);\n    chat.setFlag(\"toy_reply\");\n  }\n\n  // source: \"button\" (➕ ➖), \"cum_button\" (its own note and reply come with it), \"voice\", \"ai\", \"recover\"\n  function set(next, source) {\n    const old = value();\n    const v = Math.max(0, Math.min(100, next));\n    if (v === old) return;\n\n    if (old >= 100) {\n      cancelRecovery();\n      chat.setFlags(\"!toy_spent\", \"toy_came\"); // toy_came: the 💦 button now has the note for another time\n    }\n    if (v >= 100) {\n      state.reactTo = 0;\n      state.recoverAt = chat.time + setting(\"toy_rest_\");\n      state.recoverTimer = chat.setInterval(recoveryTick, 5);\n      chat.setFlags(\"toy_spent\", ...stopFlags);\n      const again = climaxes() > 0;\n      chat.set(\"toy_climaxes\", climaxes() + 1);\n      if (source === \"button\") {\n        const where = !chat.hasFlag(\"toy_inserted\") ? \"cumOut\" : solo && chat.hasFlag(\"toy_mouth\") ? \"cumMouth\" : \"cum\";\n        chat.note(talk[where + (again ? \"Again\" : \"\")]);\n        chat.setFlag(\"toy_reply\");\n      }\n    } else if (source === \"button\") {\n      const crossed = REACT_AT.filter((t) => old < t && t <= v);\n      if (crossed.length) {\n        state.reactTo = Math.max(...crossed);\n        state.waited = 0;\n        if (state.reactTimer !== null) chat.clearTimeout(state.reactTimer);\n        state.reactTimer = chat.setTimeout(react, REACT_DELAY);\n      }\n    }\n    write(v);\n  }\n\n  // The module changes the motion, the link and the language (silence, a lost device), and no event tells: look at the flags.\n  function watch() {\n    if (missing() !== chat.hasFlag(MISSING)) chat.setFlag((missing() ? \"\" : \"!\") + MISSING);\n    if (JSON.stringify(view()) !== state.drawn) draw();\n  }\n\n  function reset() {\n    chat.setFlags(\"!toy_spent\", climaxes() > 0 ? \"toy_came\" : \"!toy_came\");\n    // Left over from the last time. The module puts its own back at once, if it is here.\n    chat.setFlags(\"!\" + MISSING, ...LINKS.map((l) => \"!\" + LINK + l));\n    state.linkFrom = chat.time;\n    write(0);\n    chat.setInterval(watch, 0.5);\n  }\n\n  chat.addEventListener(\"init\", reset);\n  chat.addEventListener(\"start\", draw); // the screen may not have been there yet at init\n  chat.addEventListener(\"resume\", draw);\n\n  chat.addEventListener(\"buttonPressed\", (e) => {\n    if (e.button in BUTTONS) set(value() + BUTTONS[e.button] * setting(\"toy_step_\"), \"button\");\n    else if (e.button?.startsWith(\"toy_btn_cum\")) set(100, \"cum_button\");\n  });\n  for (const [name, delta] of Object.entries(VOICE))\n    chat.addEventListener(\"action:\" + name, () => {\n      if (value() < 100) set(value() + Math.round(delta * setting(\"toy_voice_\") / 100), \"voice\"); // \"wait\" after the climax must not restart the motion\n    });\n  chat.addEventListener(\"action:toy_limit_cum\", () => set(100, \"voice\"));\n  chat.addEventListener(\"action:toy_climax\", () => set(100, \"ai\"));\n\n  chat.addEventListener(\"generating\", () => { state.generating = true; });\n  chat.addEventListener(\"generatingComplete\", () => {\n    state.generating = false;\n    draw(); // a page refresh clears the HUD: this brings it back\n  });\n  chat.addEventListener(\"speechStart\", () => { state.speaking = true; });\n  chat.addEventListener(\"speechComplete\", () => { state.speaking = false; });\n}\n"
+    },
+    {
+      "Name": "voice",
+      "Content": "// Her voice is muffled while her mouth moves on him, not when she holds still or he has come. Voxta's own effect, which works in the browser and the desktop app.\nimport { chat } from \"@voxta\";\n\nlet sent = null;\n\nfunction follow(again = false) {\n  const busy = chat.hasFlag(\"toy_inserted\") && chat.hasFlag(\"toy_mouth\") && !chat.hasFlag(\"toypace_toy_stop\") && !chat.hasFlag(\"toy_spent\");\n  const voice = busy ? \"muffled\" : \"\";\n  if (voice === sent && !again) return;\n  sent = voice;\n  chat.appTrigger(\"SetAudioEnvironment\", voice); // empty: the normal voice\n}\n\n// Buttons, the AI and a new chat all change the flags, and no event tells: look at them.\nchat.addEventListener(\"init\", () => chat.setInterval(() => follow(), 0.2));\n// The app forgets the effect when its page is opened again. Sending it twice does nothing.\nfor (const name of [\"start\", \"resume\", \"generating\", \"speechStart\"]) chat.addEventListener(name, () => follow(true));\n"
+    }
+  ],
+  "Actions": [
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "eda53177-9665-53b7-80d7-e20332cfd62c",
+      "Name": "toy_keep",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "Nothing about how she is moving changed in this message; the current rhythm simply continues.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "4b73328f-5f48-5425-a872-f9d982c23258",
+      "Name": "toy_stop",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She stops moving and holds still, or it is over.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "7b2f7ba1-0a96-5439-b189-66214d21adb0",
+      "Name": "toy_tease",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She teases lightly and slowly, only around the tip.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_tease",
+          "!toypace_toy_stop",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "780e7c8d-6785-5055-87b1-77ecca67d728",
+      "Name": "toy_tip",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She works quickly on just the tip.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_tip",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "cd6a9999-2525-57c0-a5d8-7aeeecd0788d",
+      "Name": "toy_slow",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She goes slowly, deeply and sensually, taking her time.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "28d521d5-0864-5c1a-affa-01db36b4cf54",
+      "Name": "toy_deep_slow",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She goes in very slow, full-length strokes from the base to the tip.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_deep_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "a53824f2-914d-5b01-96f7-2165f23cf418",
+      "Name": "toy_base",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She stays down at the base with short, deep movements.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_base",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "8598b0f0-01e4-5098-9a4c-4bc68490cfa0",
+      "Name": "toy_medium",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She keeps a steady, moderate pace; things are heating up.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_medium",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "374a9585-2cba-56be-98de-aa6ed2761494",
+      "Name": "toy_riding",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She draws up slowly and goes down hard, over and over.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_riding",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "9ab0bce1-709a-5a4a-99cc-6b1c22226ed0",
+      "Name": "toy_wave",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "Her pace swells from slow to fast and eases back again, in waves.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_wave",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "ac914be2-6006-548a-80cb-2ef39ddfdb0d",
+      "Name": "toy_pulse",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She goes in bursts: quick rushes alternating with slower strokes.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_pulse",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "c70e5d9a-b430-5e50-b86b-0a46f6551b5d",
+      "Name": "toy_build_up",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She starts slow and steadily speeds up, pushing him toward the edge.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_build_up",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "6dcbd97f-29f9-58e2-8177-99253cf83d05",
+      "Name": "toy_fast",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She goes fast and eagerly.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_fast",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "6ece0c49-7c78-5b69-a9d4-19e7ac1d331e",
+      "Name": "toy_edging",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She edges the user: fast to the brink, then suddenly still, then starting again.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_edging",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "a38785fd-79bb-5054-b46a-0539051968f5",
+      "Name": "toy_playful",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She is unpredictable, changing speed and depth on a whim.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_playful",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "5c4926ff-6762-59d7-8a63-bc28bb03d33f",
+      "Name": "toy_intense",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She goes as fast and hard as possible, to make him come.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_intense",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "afefbe51-1128-549e-b1aa-d0642ae69214",
+      "Name": "toy_squeeze",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She holds him tight at the base, squeezing with tiny, quick movements.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_squeeze",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "a61a7e1d-dcf8-5ba5-b9a4-33e067abc850",
+      "Name": "toy_climax",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "The user reaches orgasm / climax right now.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "0f0ca466-de97-50ba-ad16-ee038a06d527",
+      "Name": "toy_afterglow",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She soothes him very gently and slowly after his climax.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_afterglow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "0ed27254-c58b-5e07-8183-3b2ff8e10798",
+      "Name": "toy_start_hand",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "In this message she takes his cock in her hand, for the first time or again after she had let go.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toy_inserted",
+          "!toy_out",
+          "!toy_mouth",
+          "toypace_toy_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "47d98beb-08c1-573a-acb3-f4295f81ec31",
+      "Name": "toy_start_mouth",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "In this message she takes his cock in her mouth or starts licking it, for the first time or again after she had let go.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toy_inserted",
+          "!toy_out",
+          "toy_mouth",
+          "toypace_toy_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "bbe4d820-b386-5958-9213-8d95d7fc0a70",
+      "Name": "toy_to_mouth",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She was using her hand, and in this message she clearly takes him into her mouth.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent && !toy_mouth",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toy_mouth"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "5a40e9c8-a396-51dd-b34a-e10907bb7b1c",
+      "Name": "toy_to_hand",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "She was using her mouth, and in this message she clearly takes her mouth off him and goes on with her hand. Coming up for a short breath does NOT count.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent && toy_mouth",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "!toy_mouth"
+        ]
+      }
+    },
+    {
+      "Layer": "toy",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "c246c0e3-688c-5ddd-8c28-33a1cb8d4728",
+      "Name": "toy_let_go",
+      "Timing": 2,
+      "CancelReply": false,
+      "Description": "In this message she clearly takes her hand and mouth off him after his climax. Resting or holding still does NOT count.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "!toy_inserted",
+          "toy_out",
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow"
+        ]
+      }
+    },
+    {
+      "Layer": "limit",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "9ada6683-759e-5a8b-a44e-abc084ec9b7b",
+      "Name": "toy_limit_same",
+      "Timing": 0,
+      "CancelReply": false,
+      "Description": "DEFAULT. Choose this unless one of the other options clearly and explicitly applies: the user did not plainly say how close he is to coming (requests, desires, impatience, dirty talk, questions and general excitement all count as no change).",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "Layer": "limit",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "4fd101df-bb81-5c20-83d3-9fdb9017f93e",
+      "Name": "toy_limit_up",
+      "Timing": 0,
+      "CancelReply": false,
+      "Description": "The user explicitly says it feels really good or moans with pleasure.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "Layer": "limit",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "3213a7f5-e254-5bce-9227-e4c91d6fb3ca",
+      "Name": "toy_limit_close",
+      "Timing": 0,
+      "CancelReply": false,
+      "Description": "The user explicitly says he is about to come / is close to coming (e.g. \"I'm going to come\", \"I'm close\"). Wanting more or being impatient does NOT count.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "Layer": "limit",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "160bdf41-b84b-5f88-ba6d-f2ad247482da",
+      "Name": "toy_limit_down",
+      "Timing": 0,
+      "CancelReply": false,
+      "Description": "The user explicitly asks to slow down, wait or stop because he wants to hold back.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "Layer": "limit",
+      "Arguments": [],
+      "FinalLayer": false,
+      "Id": "46c45d2e-34bf-5709-82fc-19f7ebf2f56e",
+      "Name": "toy_limit_cum",
+      "Timing": 0,
+      "CancelReply": false,
+      "Description": "The user explicitly says he is coming / ejaculating right now.",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    }
+  ],
+  "Contexts": [
+    {
+      "Id": "62fde40e-15a4-5290-9d2f-1ba8b322207b",
+      "Name": "toy_device",
+      "Text": "Scene premise: {{ user }} is sitting on a chair, and {{ char }} is kneeling on the floor between his knees. She pleasures him with her hand or with her mouth; she is never on top of him and there is no intercourse in this scene. At the start she is NOT touching his cock yet; she begins only when she or {{ user }} wants it. {{ user }} is wearing a real, connected stroker device that physically reproduces what she does: when her hand or lips move up, he feels it at the tip; when they move down, he feels it at the base. So describe her rhythm and depth to match the current motion. When she changes her pace in the story (stops, teases, slows down, speeds up, goes all out), the device follows her. {{ user }} may also ask for a pace; then she decides how to give it to him.",
+      "Disabled": false,
+      "FlagsFilter": ""
+    },
+    {
+      "Id": "cf906669-50b2-5888-a20a-b56c4ebe47b8",
+      "Name": "toy_reply_style",
+      "Text": "{{ if lang == \"de\" }}Regel zur Antwortlänge: Jede Antwort von {{ char }} besteht insgesamt aus höchstens ZWEI Sätzen (gesprochene Worte und beschriebene Handlungen zusammen). Schreibe niemals einen dritten Satz.{{ else if lang == \"es\" }}Regla de longitud: cada respuesta de {{ char }} tiene como máximo DOS frases en total (sumando lo que dice y las acciones descritas). Nunca escribas una tercera frase.{{ else if lang == \"fr\" }}Règle de longueur : chaque réponse de {{ char }} compte au maximum DEUX phrases au total (paroles et actions décrites comprises). N'écris jamais de troisième phrase.{{ else if lang == \"ja\" }}返答の長さ: {{ char }} の返答は、話す言葉と動作の描写を合わせて必ず2文以内にすること。3文目は書かない。{{ else if lang == \"ko\" }}답변 길이 규칙: {{ char }}의 모든 답변은 대사와 행동 묘사를 합쳐 최대 두 문장으로 한다. 세 번째 문장은 절대 쓰지 않는다.{{ else if lang == \"ru\" }}Правило длины ответа: каждый ответ {{ char }} — не более ДВУХ предложений в сумме (речь и описания действий вместе). Никогда не пиши третье предложение.{{ else if lang == \"zh\" }}回复长度规则：{{ char }}的每次回复，台词和动作描写合计最多两句话。绝对不要写第三句。{{ else }}Reply length rule: every reply from {{ char }} is at most TWO sentences in total (spoken words and described actions combined). Never write a third sentence.{{ end }}",
+      "Disabled": false,
+      "FlagsFilter": ""
+    },
+    {
+      "Id": "8ed44420-e40a-52d5-91cc-683c6c62d369",
+      "Name": "toy_not_started",
+      "Text": "Current state: NOT touching him yet. {{ char }} is kneeling between {{ user }}'s knees, but neither her hand nor her mouth is on his cock. She can only tease him with words, looks and her breath, or touch his legs. She begins only when she decides to, or when {{ user }} wants it and she agrees.",
+      "Disabled": false,
+      "FlagsFilter": "!toy_inserted && !toy_out"
+    },
+    {
+      "Id": "ccecb81a-8b03-517b-a3a9-4b9f175146e5",
+      "Name": "toy_let_go",
+      "Text": "Current state: she let go. After he climaxed, {{ char }} took her hand and mouth off {{ user }}. She is still kneeling between his knees. She can talk, tease or touch his legs. She begins AGAIN only when she decides to, or when {{ user }} wants it and she agrees.",
+      "Disabled": false,
+      "FlagsFilter": "!toy_inserted && toy_out"
+    },
+    {
+      "Id": "5bfd8bce-0411-50da-8870-d4eaefc2bed4",
+      "Name": "toy_with_hand",
+      "Text": "Current state: {{ char }} is using her HAND on {{ user }}'s cock. Her mouth is free, so she can talk, smile and look up at him.",
+      "Disabled": false,
+      "FlagsFilter": "toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "91a73355-ea6b-5e65-8af3-2eb92ea30307",
+      "Name": "toy_with_mouth",
+      "Text": "Current state: {{ char }} has {{ user }}'s cock in her MOUTH and is moving. She cannot talk clearly: let her words come out short and muffled, or when she comes off him for a breath, and say more with her eyes, hums and breathing.",
+      "Disabled": false,
+      "FlagsFilter": "toy_inserted && toy_mouth && !toypace_toy_stop"
+    },
+    {
+      "Id": "eb13afcb-a6d1-5bcd-bbed-9fc3329ddc11",
+      "Name": "toy_mouth_still",
+      "Text": "Current state: {{ char }} is using her MOUTH on {{ user }}, but she is not moving right now. His cock is at her lips, not in her mouth, so she talks clearly and normally, without muffled words.",
+      "Disabled": false,
+      "FlagsFilter": "toy_inserted && toy_mouth && toypace_toy_stop"
+    },
+    {
+      "Id": "8847b381-22ce-5dea-8c1e-440e7bd6a252",
+      "Name": "toy_now_toy_stop_hand",
+      "Text": "Right now {{ char }} is not moving at all.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_stop && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "e265446f-e863-588a-b470-196c0a1bb9b3",
+      "Name": "toy_now_toy_stop_mouth",
+      "Text": "Right now {{ char }} is not moving at all.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_stop && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "2b2c6b10-cfec-52f5-a2b5-658cc9380e1e",
+      "Name": "toy_now_toy_tease_hand",
+      "Text": "Right now {{ char }} is teasing {{ user }} with her hand, lightly and slowly, only around the tip.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_tease && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "dee531d0-2158-583e-939e-679ab82fb32f",
+      "Name": "toy_now_toy_tease_mouth",
+      "Text": "Right now {{ char }} is teasing {{ user }} with her mouth, lightly and slowly, only around the tip.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_tease && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "4f9e0564-79e2-5e3e-a700-6f0bc4d0766b",
+      "Name": "toy_now_toy_tip_hand",
+      "Text": "Right now {{ char }} is working quickly on just the tip of {{ user }}'s cock with her hand.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_tip && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "3d39ba8f-0914-5458-ae3d-673e687f741b",
+      "Name": "toy_now_toy_tip_mouth",
+      "Text": "Right now {{ char }} is working quickly on just the tip of {{ user }}'s cock with her mouth.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_tip && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "74e1bf62-f2dd-5bab-b25b-94ad5837451e",
+      "Name": "toy_now_toy_slow_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand in slow, deep strokes, taking her time.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_slow && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "8fd57660-6765-5cf8-a36f-b6d6ad736223",
+      "Name": "toy_now_toy_slow_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth in slow, deep strokes, taking her time.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_slow && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "5554655e-3aa6-5b8e-bd91-d040a7025089",
+      "Name": "toy_now_toy_deep_slow_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand in very slow, full-length strokes, from the base to the tip.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_deep_slow && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "3fa3d463-215f-5561-a0ac-c4ae90d77201",
+      "Name": "toy_now_toy_deep_slow_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth in very slow, full-length strokes, from the base to the tip.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_deep_slow && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "657b4b51-588b-5f68-9887-3c71de27c82e",
+      "Name": "toy_now_toy_base_hand",
+      "Text": "Right now {{ char }} stays down at the base of {{ user }}'s cock with her hand, with short, deep movements.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_base && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "38ed0132-2217-53bd-90dd-cd472535c68d",
+      "Name": "toy_now_toy_base_mouth",
+      "Text": "Right now {{ char }} stays down at the base of {{ user }}'s cock with her mouth, with short, deep movements.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_base && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "bdfaaf75-706c-53d1-838f-7bd85b68a942",
+      "Name": "toy_now_toy_medium_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand at a steady, moderate pace.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_medium && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "87bd4ce8-6e2b-5452-9374-124ce9c7242c",
+      "Name": "toy_now_toy_medium_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth at a steady, moderate pace.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_medium && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "06ffa681-6093-53af-a355-e8caa7971f98",
+      "Name": "toy_now_toy_riding_hand",
+      "Text": "Right now {{ char }} is drawing up slowly and then going down hard on {{ user }} with her hand, over and over.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_riding && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "6d8b1088-0c21-5803-a653-cd65c7fecc5f",
+      "Name": "toy_now_toy_riding_mouth",
+      "Text": "Right now {{ char }} is drawing up slowly and then going down hard on {{ user }} with her mouth, over and over.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_riding && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "d0ffdc0d-2379-5776-9a99-701a8d4fec9e",
+      "Name": "toy_now_toy_wave_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand in waves, from slow to fast and back again.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_wave && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "68d1b9a9-118b-59f4-ad74-d68f9758af91",
+      "Name": "toy_now_toy_wave_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth in waves, from slow to fast and back again.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_wave && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "3a3d617e-3cec-5aad-99e1-6d732c9848fe",
+      "Name": "toy_now_toy_pulse_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand in bursts: quick rushes, then slower strokes.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_pulse && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "d7e356cc-2c2f-5e76-bc3b-5e6d2bc3ac8c",
+      "Name": "toy_now_toy_pulse_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth in bursts: quick rushes, then slower strokes.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_pulse && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "f840b31c-1867-59ea-9c47-92178f30143d",
+      "Name": "toy_now_toy_build_up_hand",
+      "Text": "Right now {{ char }} is steadily speeding up with her hand, building {{ user }} toward the edge.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_build_up && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "2d7c434c-447a-5807-a392-861288708c50",
+      "Name": "toy_now_toy_build_up_mouth",
+      "Text": "Right now {{ char }} is steadily speeding up with her mouth, building {{ user }} toward the edge.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_build_up && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "8f7e6118-e4e0-573c-a04e-b51d0cd13fd3",
+      "Name": "toy_now_toy_fast_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand fast and eagerly.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_fast && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "d28c92ba-13e0-5c71-9291-9633d0d81939",
+      "Name": "toy_now_toy_fast_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth fast and eagerly.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_fast && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "83b65e0d-fadb-5fda-9423-d2d7c429b700",
+      "Name": "toy_now_toy_edging_hand",
+      "Text": "Right now {{ char }} is edging {{ user }} with her hand: fast to the brink, then suddenly still, then starting again.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_edging && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "7fb5e776-0cb9-5dbc-b673-3c02e1756afe",
+      "Name": "toy_now_toy_edging_mouth",
+      "Text": "Right now {{ char }} is edging {{ user }} with her mouth: fast to the brink, then suddenly still, then starting again.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_edging && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "0e0f3c8c-eac6-5b8c-8d18-cd23b56d3729",
+      "Name": "toy_now_toy_playful_hand",
+      "Text": "Right now {{ char }} is playing with {{ user }} with her hand unpredictably, changing speed and depth on a whim.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_playful && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "ef07ec16-fac9-57e8-9fca-fb209b787b0b",
+      "Name": "toy_now_toy_playful_mouth",
+      "Text": "Right now {{ char }} is playing with {{ user }} with her mouth unpredictably, changing speed and depth on a whim.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_playful && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "a11de263-9f59-5ee6-a700-39c98faa0e2d",
+      "Name": "toy_now_toy_intense_hand",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her hand as fast and hard as she can, pushing him to the edge.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_intense && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "a6fb8cf6-1ad9-5e3d-b8d3-a3a76e68cd09",
+      "Name": "toy_now_toy_intense_mouth",
+      "Text": "Right now {{ char }} is pleasuring {{ user }} with her mouth as fast and hard as she can, pushing him to the edge.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_intense && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "2769909c-f700-5ece-9c49-9793bfe9a81b",
+      "Name": "toy_now_toy_squeeze_hand",
+      "Text": "Right now {{ char }} holds {{ user }} tight at the base with her hand, squeezing with tiny, quick movements.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_squeeze && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "ed2b3f29-55d6-54f8-b517-30b6447c8079",
+      "Name": "toy_now_toy_squeeze_mouth",
+      "Text": "Right now {{ char }} holds {{ user }} tight at the base with her mouth, squeezing with tiny, quick movements.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_squeeze && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "7175ce77-6698-544f-98d8-33c3f3a9ff58",
+      "Name": "toy_now_toy_climax_hand",
+      "Text": "{{ user }} has just climaxed while {{ char }} pleasured him with her hand.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_climax && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "f2762229-d761-55b6-85b9-ed4277be9413",
+      "Name": "toy_now_toy_climax_mouth",
+      "Text": "{{ user }} has just climaxed while {{ char }} pleasured him with her mouth.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_climax && toy_inserted && toy_mouth"
+    },
+    {
+      "Id": "6fe60431-5c2f-5e6e-845e-c364b4ea5d1a",
+      "Name": "toy_now_toy_afterglow_hand",
+      "Text": "Right now {{ char }} is soothing {{ user }} with her hand after his climax, very gently and slowly.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_afterglow && toy_inserted && !toy_mouth"
+    },
+    {
+      "Id": "108041e6-64f8-5968-8f2d-57b31e6d076f",
+      "Name": "toy_now_toy_afterglow_mouth",
+      "Text": "Right now {{ char }} is soothing {{ user }} with her mouth after his climax, very gently and slowly.",
+      "Disabled": false,
+      "FlagsFilter": "toypace_toy_afterglow && toy_inserted && toy_mouth"
+    }
+  ],
+  "ExplicitContent": 1,
+  "ChatFlow": 0,
+  "ChatStyle": 4,
+  "Template": "",
+  "Messages": "",
+  "SystemPromptOverrideType": 0,
+  "MemoryBooks": [],
+  "Roles": [],
+  "Events": [
+    {
+      "EvaluateNextEvent": false,
+      "Id": "6bfb962c-5bb8-514c-81c5-81a7ce4364fc",
+      "Name": "toy_btn_missing",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}⚠️ Stroke Sync ist aus (im Tab „Augmentations“ hinzufügen){{ else if has_flag \"toy_ui_en\" }}⚠️ Stroke Sync is off (add it in the Augmentations tab){{ else if has_flag \"toy_ui_es\" }}⚠️ Stroke Sync está desactivado (añádelo en la pestaña Augmentations){{ else if has_flag \"toy_ui_fr\" }}⚠️ Stroke Sync est désactivé (à ajouter dans l'onglet Augmentations){{ else if has_flag \"toy_ui_ja\" }}⚠️ Stroke Sync がオフです（Augmentations タブで追加）{{ else if has_flag \"toy_ui_ko\" }}⚠️ Stroke Sync가 꺼져 있습니다 (Augmentations 탭에서 추가){{ else if has_flag \"toy_ui_ru\" }}⚠️ Stroke Sync выключен (добавьте на вкладке Augmentations){{ else if has_flag \"toy_ui_zh\" }}⚠️ Stroke Sync 未启用（请在 Augmentations 标签页添加）{{ else if lang == \"de\" }}⚠️ Stroke Sync ist aus (im Tab „Augmentations“ hinzufügen){{ else if lang == \"es\" }}⚠️ Stroke Sync está desactivado (añádelo en la pestaña Augmentations){{ else if lang == \"fr\" }}⚠️ Stroke Sync est désactivé (à ajouter dans l'onglet Augmentations){{ else if lang == \"ja\" }}⚠️ Stroke Sync がオフです（Augmentations タブで追加）{{ else if lang == \"ko\" }}⚠️ Stroke Sync가 꺼져 있습니다 (Augmentations 탭에서 추가){{ else if lang == \"ru\" }}⚠️ Stroke Sync выключен (добавьте на вкладке Augmentations){{ else if lang == \"zh\" }}⚠️ Stroke Sync 未启用（请在 Augmentations 标签页添加）{{ else }}⚠️ Stroke Sync is off (add it in the Augmentations tab){{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_missing",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      },
+      "DisabledFlagsFilter": "toy_missing"
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "a72c8de3-18d0-5e10-ad50-2ee940cf8b3c",
+      "Name": "toy_btn_start_hand",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🖐 Hand{{ else if has_flag \"toy_ui_en\" }}🖐 Hand{{ else if has_flag \"toy_ui_es\" }}🖐 Mano{{ else if has_flag \"toy_ui_fr\" }}🖐 Main{{ else if has_flag \"toy_ui_ja\" }}🖐 手で{{ else if has_flag \"toy_ui_ko\" }}🖐 손으로{{ else if has_flag \"toy_ui_ru\" }}🖐 Рукой{{ else if has_flag \"toy_ui_zh\" }}🖐 用手{{ else if lang == \"de\" }}🖐 Hand{{ else if lang == \"es\" }}🖐 Mano{{ else if lang == \"fr\" }}🖐 Main{{ else if lang == \"ja\" }}🖐 手で{{ else if lang == \"ko\" }}🖐 손으로{{ else if lang == \"ru\" }}🖐 Рукой{{ else if lang == \"zh\" }}🖐 用手{{ else }}🖐 Hand{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toy_inserted",
+          "!toy_out",
+          "!toy_mouth",
+          "toypace_toy_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} nimmt {{ char }}s Hand und legt sie um sein Glied. Langsam beginnt sie, ihn zu streicheln.){{ else if lang == \"es\" }}({{ user }} toma la mano de {{ char }} y hace que lo rodee con ella. Ella empieza a masturbarlo despacio.){{ else if lang == \"fr\" }}({{ user }} prend la main de {{ char }} et la referme sur lui. Elle commence à le caresser lentement.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}の手を取り、自分のものを握らせた。{{ char }}はゆっくりと手を動かし始めた）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}의 손을 잡아 자신의 것을 쥐게 했다. {{ char }}은(는) 천천히 손을 움직이기 시작했다.){{ else if lang == \"ru\" }}({{ user }} берёт {{ char }} за руку и кладёт её ладонь на свой член. Она медленно начинает ласкать его.){{ else if lang == \"zh\" }}（{{ user }}拉过{{ char }}的手，让她握住自己的下体。{{ char }}开始慢慢地动起手来。）{{ else }}({{ user }} takes {{ char }}'s hand and wraps it around him. She slowly starts to stroke.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "4b781fb5-030a-58e4-a743-cbdd29e91b98",
+      "Name": "toy_btn_start_mouth",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}👄 Mund{{ else if has_flag \"toy_ui_en\" }}👄 Mouth{{ else if has_flag \"toy_ui_es\" }}👄 Boca{{ else if has_flag \"toy_ui_fr\" }}👄 Bouche{{ else if has_flag \"toy_ui_ja\" }}👄 口で{{ else if has_flag \"toy_ui_ko\" }}👄 입으로{{ else if has_flag \"toy_ui_ru\" }}👄 Ртом{{ else if has_flag \"toy_ui_zh\" }}👄 用嘴{{ else if lang == \"de\" }}👄 Mund{{ else if lang == \"es\" }}👄 Boca{{ else if lang == \"fr\" }}👄 Bouche{{ else if lang == \"ja\" }}👄 口で{{ else if lang == \"ko\" }}👄 입으로{{ else if lang == \"ru\" }}👄 Ртом{{ else if lang == \"zh\" }}👄 用嘴{{ else }}👄 Mouth{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toy_inserted",
+          "!toy_out",
+          "toy_mouth",
+          "toypace_toy_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} zieht {{ char }}s Kopf sanft zu sich heran, und sie nimmt ihn in den Mund. Langsam beginnt sie, sich zu bewegen.){{ else if lang == \"es\" }}({{ user }} acerca con suavidad la cabeza de {{ char }}, y ella se lo mete en la boca. Empieza a moverse despacio.){{ else if lang == \"fr\" }}({{ user }} attire doucement la tête de {{ char }}, et elle le prend dans sa bouche. Elle commence à bouger lentement.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}の頭をそっと引き寄せた。{{ char }}はそれを口に含み、ゆっくりと動き始めた）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}의 머리를 살며시 끌어당겼다. {{ char }}은(는) 그것을 입에 머금고 천천히 움직이기 시작했다.){{ else if lang == \"ru\" }}({{ user }} мягко притягивает к себе голову {{ char }}, и она берёт его в рот. Она медленно начинает двигаться.){{ else if lang == \"zh\" }}（{{ user }}轻轻把{{ char }}的头拉近，她将其含进嘴里，开始慢慢地动起来。）{{ else }}({{ user }} gently draws {{ char }}'s head closer, and she takes him into her mouth. She slowly starts to move.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "1304d482-b7c4-596d-992e-8f011ae74710",
+      "Name": "toy_btn_to_hand",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🖐 Hand{{ else if has_flag \"toy_ui_en\" }}🖐 Hand{{ else if has_flag \"toy_ui_es\" }}🖐 Mano{{ else if has_flag \"toy_ui_fr\" }}🖐 Main{{ else if has_flag \"toy_ui_ja\" }}🖐 手で{{ else if has_flag \"toy_ui_ko\" }}🖐 손으로{{ else if has_flag \"toy_ui_ru\" }}🖐 Рукой{{ else if has_flag \"toy_ui_zh\" }}🖐 用手{{ else if lang == \"de\" }}🖐 Hand{{ else if lang == \"es\" }}🖐 Mano{{ else if lang == \"fr\" }}🖐 Main{{ else if lang == \"ja\" }}🖐 手で{{ else if lang == \"ko\" }}🖐 손으로{{ else if lang == \"ru\" }}🖐 Рукой{{ else if lang == \"zh\" }}🖐 用手{{ else }}🖐 Hand{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent && toy_mouth",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet sie, mit der Hand weiterzumachen. {{ char }} lässt ihn aus ihrem Mund gleiten und macht im gleichen Tempo mit der Hand weiter.){{ else if lang == \"es\" }}({{ user }} le pide que siga con la mano. {{ char }} lo deja salir de su boca y continúa con la mano al mismo ritmo.){{ else if lang == \"fr\" }}({{ user }} lui demande de continuer avec la main. {{ char }} le laisse glisser hors de sa bouche et continue avec la main, au même rythme.){{ else if lang == \"ja\" }}（{{ user }}は手でしてほしいと頼んだ。{{ char }}は口を離し、同じペースのまま手で続けた）{{ else if lang == \"ko\" }}({{ user }}은(는) 손으로 해 달라고 부탁했다. {{ char }}은(는) 입을 떼고 같은 속도 그대로 손으로 이어 갔다.){{ else if lang == \"ru\" }}({{ user }} просит продолжить рукой. {{ char }} выпускает его изо рта и продолжает рукой в том же темпе.){{ else if lang == \"zh\" }}（{{ user }}请她改用手。{{ char }}松开嘴，用同样的节奏继续用手动着。）{{ else }}({{ user }} asks for her hand. {{ char }} lets him slip out of her mouth and goes on with her hand at the same pace.){{ end }}",
+        "SetFlags": [
+          "!toy_mouth",
+          "toy_reply"
+        ]
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "8b699f0e-50dc-58e6-bfa4-7c043a5e8a8f",
+      "Name": "toy_btn_to_mouth",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}👄 Mund{{ else if has_flag \"toy_ui_en\" }}👄 Mouth{{ else if has_flag \"toy_ui_es\" }}👄 Boca{{ else if has_flag \"toy_ui_fr\" }}👄 Bouche{{ else if has_flag \"toy_ui_ja\" }}👄 口で{{ else if has_flag \"toy_ui_ko\" }}👄 입으로{{ else if has_flag \"toy_ui_ru\" }}👄 Ртом{{ else if has_flag \"toy_ui_zh\" }}👄 用嘴{{ else if lang == \"de\" }}👄 Mund{{ else if lang == \"es\" }}👄 Boca{{ else if lang == \"fr\" }}👄 Bouche{{ else if lang == \"ja\" }}👄 口で{{ else if lang == \"ko\" }}👄 입으로{{ else if lang == \"ru\" }}👄 Ртом{{ else if lang == \"zh\" }}👄 用嘴{{ else }}👄 Mouth{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent && !toy_mouth",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet sie, den Mund zu nehmen. {{ char }} beugt sich vor, nimmt ihn in den Mund und macht im gleichen Tempo weiter.){{ else if lang == \"es\" }}({{ user }} le pide que use la boca. {{ char }} se inclina, se lo mete en la boca y continúa al mismo ritmo.){{ else if lang == \"fr\" }}({{ user }} lui demande d'utiliser sa bouche. {{ char }} se penche, le prend dans sa bouche et continue au même rythme.){{ else if lang == \"ja\" }}（{{ user }}は口でしてほしいと頼んだ。{{ char }}は顔を寄せて口に含み、同じペースのまま続けた）{{ else if lang == \"ko\" }}({{ user }}은(는) 입으로 해 달라고 부탁했다. {{ char }}은(는) 얼굴을 가까이해 입에 머금고 같은 속도로 이어 갔다.){{ else if lang == \"ru\" }}({{ user }} просит продолжить ртом. {{ char }} наклоняется, берёт его в рот и продолжает в том же темпе.){{ else if lang == \"zh\" }}（{{ user }}请她改用嘴。{{ char }}凑近含住，用同样的节奏继续动着。）{{ else }}({{ user }} asks for her mouth. {{ char }} leans in, takes him into her mouth, and goes on at the same pace.){{ end }}",
+        "SetFlags": [
+          "toy_mouth",
+          "toy_reply"
+        ]
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "c5942bd9-6a1e-5f9f-9496-f79ef7dbc6bf",
+      "Name": "toy_btn_let_go",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🌙 Loslassen{{ else if has_flag \"toy_ui_en\" }}🌙 Let go{{ else if has_flag \"toy_ui_es\" }}🌙 Soltar{{ else if has_flag \"toy_ui_fr\" }}🌙 Lâcher{{ else if has_flag \"toy_ui_ja\" }}🌙 離す{{ else if has_flag \"toy_ui_ko\" }}🌙 놓기{{ else if has_flag \"toy_ui_ru\" }}🌙 Отпустить{{ else if has_flag \"toy_ui_zh\" }}🌙 松开{{ else if lang == \"de\" }}🌙 Loslassen{{ else if lang == \"es\" }}🌙 Soltar{{ else if lang == \"fr\" }}🌙 Lâcher{{ else if lang == \"ja\" }}🌙 離す{{ else if lang == \"ko\" }}🌙 놓기{{ else if lang == \"ru\" }}🌙 Отпустить{{ else if lang == \"zh\" }}🌙 松开{{ else }}🌙 Let go{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "!toy_inserted",
+          "toy_out",
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} hat fürs Erste genug, und {{ char }} lässt ihn los. Sie bleibt zwischen seinen Knien auf dem Boden knien.){{ else if lang == \"es\" }}({{ user }} ya tiene suficiente por ahora, y {{ char }} lo suelta. Ella sigue arrodillada entre sus piernas.){{ else if lang == \"fr\" }}({{ user }} en a assez pour l'instant, et {{ char }} le lâche. Elle reste à genoux entre ses jambes.){{ else if lang == \"ja\" }}（{{ user }}はひと息つき、{{ char }}はそっと離した。{{ char }}はまだ{{ user }}の足の間に膝をついている）{{ else if lang == \"ko\" }}({{ user }}은(는) 한숨 돌렸고, {{ char }}은(는) 살며시 놓아주었다. {{ char }}은(는) 여전히 그의 다리 사이에 무릎을 꿇고 있다.){{ else if lang == \"ru\" }}({{ user }} пока переводит дух, и {{ char }} отпускает его. Она остаётся стоять на коленях между его ног.){{ else if lang == \"zh\" }}（{{ user }}歇了口气，{{ char }}轻轻松开了他。她仍然跪在他的两腿之间。）{{ else }}({{ user }} is done for now, and {{ char }} lets go of him. She stays kneeling between his knees.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "03be4faf-26da-5775-a62f-d8e4f0ce662b",
+      "Name": "toy_btn_stop",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}⏹ Stopp{{ else if has_flag \"toy_ui_en\" }}⏹ Stop{{ else if has_flag \"toy_ui_es\" }}⏹ Parar{{ else if has_flag \"toy_ui_fr\" }}⏹ Arrêter{{ else if has_flag \"toy_ui_ja\" }}⏹ 止める{{ else if has_flag \"toy_ui_ko\" }}⏹ 멈춤{{ else if has_flag \"toy_ui_ru\" }}⏹ Стоп{{ else if has_flag \"toy_ui_zh\" }}⏹ 停止{{ else if lang == \"de\" }}⏹ Stopp{{ else if lang == \"es\" }}⏹ Parar{{ else if lang == \"fr\" }}⏹ Arrêter{{ else if lang == \"ja\" }}⏹ 止める{{ else if lang == \"ko\" }}⏹ 멈춤{{ else if lang == \"ru\" }}⏹ Стоп{{ else if lang == \"zh\" }}⏹ 停止{{ else }}⏹ Stop{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet {{ char }}, kurz aufzuhören, und sie hält still.){{ else if lang == \"es\" }}({{ user }} le pide a {{ char }} que pare un momento, y ella se queda quieta.){{ else if lang == \"fr\" }}({{ user }} demande à {{ char }} de s'arrêter un instant, et elle ne bouge plus.){{ else if lang == \"ja\" }}（{{ user }}は少し止まってほしいと頼み、{{ char }}は動きを止めた）{{ else if lang == \"ko\" }}({{ user }}은(는) 잠시 멈춰 달라고 부탁했고, {{ char }}은(는) 움직임을 멈췄다.){{ else if lang == \"ru\" }}({{ user }} просит {{ char }} ненадолго остановиться, и она замирает.){{ else if lang == \"zh\" }}（{{ user }}请{{ char }}先停一下，她停下了动作。）{{ else }}({{ user }} asks {{ char }} to stop for a moment, and she holds still.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "8a7f4eae-23e5-5e1c-b8ff-fa5e89ebbf81",
+      "Name": "toy_btn_slow",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🐢 Langsam{{ else if has_flag \"toy_ui_en\" }}🐢 Slow{{ else if has_flag \"toy_ui_es\" }}🐢 Despacio{{ else if has_flag \"toy_ui_fr\" }}🐢 Lentement{{ else if has_flag \"toy_ui_ja\" }}🐢 ゆっくり{{ else if has_flag \"toy_ui_ko\" }}🐢 천천히{{ else if has_flag \"toy_ui_ru\" }}🐢 Медленно{{ else if has_flag \"toy_ui_zh\" }}🐢 慢慢来{{ else if lang == \"de\" }}🐢 Langsam{{ else if lang == \"es\" }}🐢 Despacio{{ else if lang == \"fr\" }}🐢 Lentement{{ else if lang == \"ja\" }}🐢 ゆっくり{{ else if lang == \"ko\" }}🐢 천천히{{ else if lang == \"ru\" }}🐢 Медленно{{ else if lang == \"zh\" }}🐢 慢慢来{{ else }}🐢 Slow{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_slow",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet {{ char }}, es langsam und tief zu machen.){{ else if lang == \"es\" }}({{ user }} le pide a {{ char }} que lo haga lento y profundo.){{ else if lang == \"fr\" }}({{ user }} demande à {{ char }} d'y aller lentement et profondément.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}に、ゆっくり深くしてほしいと頼んだ）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}에게 천천히 깊게 해 달라고 부탁했다.){{ else if lang == \"ru\" }}({{ user }} просит {{ char }} двигаться медленно и глубоко.){{ else if lang == \"zh\" }}（{{ user }}请{{ char }}慢一点、深一点。）{{ else }}({{ user }} asks {{ char }} to go slow and deep.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "8d9438bf-1faf-59a7-a17b-836b51922959",
+      "Name": "toy_btn_medium",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🎵 Gleichmäßig{{ else if has_flag \"toy_ui_en\" }}🎵 Steady{{ else if has_flag \"toy_ui_es\" }}🎵 Constante{{ else if has_flag \"toy_ui_fr\" }}🎵 Régulier{{ else if has_flag \"toy_ui_ja\" }}🎵 普通{{ else if has_flag \"toy_ui_ko\" }}🎵 보통{{ else if has_flag \"toy_ui_ru\" }}🎵 Ровно{{ else if has_flag \"toy_ui_zh\" }}🎵 匀速{{ else if lang == \"de\" }}🎵 Gleichmäßig{{ else if lang == \"es\" }}🎵 Constante{{ else if lang == \"fr\" }}🎵 Régulier{{ else if lang == \"ja\" }}🎵 普通{{ else if lang == \"ko\" }}🎵 보통{{ else if lang == \"ru\" }}🎵 Ровно{{ else if lang == \"zh\" }}🎵 匀速{{ else }}🎵 Steady{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_medium",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet {{ char }} um einen gleichmäßigen Rhythmus.){{ else if lang == \"es\" }}({{ user }} le pide a {{ char }} un ritmo constante.){{ else if lang == \"fr\" }}({{ user }} demande à {{ char }} un rythme régulier.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}に、一定のリズムでしてほしいと頼んだ）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}에게 일정한 리듬으로 해 달라고 부탁했다.){{ else if lang == \"ru\" }}({{ user }} просит {{ char }} держать ровный ритм.){{ else if lang == \"zh\" }}（{{ user }}请{{ char }}保持稳定的节奏。）{{ else }}({{ user }} asks {{ char }} for a steady rhythm.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "62867013-d11a-58e1-b196-25230e7b174a",
+      "Name": "toy_btn_fast",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}⚡ Schnell{{ else if has_flag \"toy_ui_en\" }}⚡ Fast{{ else if has_flag \"toy_ui_es\" }}⚡ Rápido{{ else if has_flag \"toy_ui_fr\" }}⚡ Vite{{ else if has_flag \"toy_ui_ja\" }}⚡ 速く{{ else if has_flag \"toy_ui_ko\" }}⚡ 빠르게{{ else if has_flag \"toy_ui_ru\" }}⚡ Быстро{{ else if has_flag \"toy_ui_zh\" }}⚡ 加快{{ else if lang == \"de\" }}⚡ Schnell{{ else if lang == \"es\" }}⚡ Rápido{{ else if lang == \"fr\" }}⚡ Vite{{ else if lang == \"ja\" }}⚡ 速く{{ else if lang == \"ko\" }}⚡ 빠르게{{ else if lang == \"ru\" }}⚡ Быстро{{ else if lang == \"zh\" }}⚡ 加快{{ else }}⚡ Fast{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_fast",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet {{ char }}, schneller zu machen.){{ else if lang == \"es\" }}({{ user }} le pide a {{ char }} que vaya más rápido.){{ else if lang == \"fr\" }}({{ user }} demande à {{ char }} d'aller plus vite.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}に、もっと速くしてほしいと頼んだ）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}에게 더 빠르게 해 달라고 부탁했다.){{ else if lang == \"ru\" }}({{ user }} просит {{ char }} двигаться быстрее.){{ else if lang == \"zh\" }}（{{ user }}请{{ char }}再快一点。）{{ else }}({{ user }} asks {{ char }} to go faster.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "a8f73245-555c-56f0-b207-562876805d02",
+      "Name": "toy_btn_intense",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🔥 Heftig{{ else if has_flag \"toy_ui_en\" }}🔥 Intense{{ else if has_flag \"toy_ui_es\" }}🔥 Intenso{{ else if has_flag \"toy_ui_fr\" }}🔥 Intense{{ else if has_flag \"toy_ui_ja\" }}🔥 激しく{{ else if has_flag \"toy_ui_ko\" }}🔥 격렬하게{{ else if has_flag \"toy_ui_ru\" }}🔥 Жёстко{{ else if has_flag \"toy_ui_zh\" }}🔥 激烈{{ else if lang == \"de\" }}🔥 Heftig{{ else if lang == \"es\" }}🔥 Intenso{{ else if lang == \"fr\" }}🔥 Intense{{ else if lang == \"ja\" }}🔥 激しく{{ else if lang == \"ko\" }}🔥 격렬하게{{ else if lang == \"ru\" }}🔥 Жёстко{{ else if lang == \"zh\" }}🔥 激烈{{ else }}🔥 Intense{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_intense",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} hält es nicht mehr aus und fleht {{ char }} an, so schnell zu machen, wie sie kann.){{ else if lang == \"es\" }}({{ user }} ya no aguanta más y le suplica a {{ char }} que vaya tan rápido como pueda.){{ else if lang == \"fr\" }}({{ user }} n'en peut plus et supplie {{ char }} d'aller aussi vite qu'elle peut.){{ else if lang == \"ja\" }}（{{ user }}はもう我慢できず、思いきり激しくしてほしいと{{ char }}にせがんだ）{{ else if lang == \"ko\" }}({{ user }}은(는) 더는 참지 못하고 {{ char }}에게 있는 힘껏 격렬하게 해 달라고 애원했다.){{ else if lang == \"ru\" }}({{ user }} больше не может терпеть и умоляет {{ char }} двигаться изо всех сил.){{ else if lang == \"zh\" }}（{{ user }}再也忍不住了，恳求{{ char }}用尽全力地激烈一些。）{{ else }}({{ user }} can't hold back anymore and begs {{ char }} to go as fast as she can.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "bf004aa8-0e36-5945-9aba-fcef8008e8e1",
+      "Name": "toy_btn_wave",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🌊 Wellen{{ else if has_flag \"toy_ui_en\" }}🌊 Waves{{ else if has_flag \"toy_ui_es\" }}🌊 Olas{{ else if has_flag \"toy_ui_fr\" }}🌊 Vagues{{ else if has_flag \"toy_ui_ja\" }}🌊 波{{ else if has_flag \"toy_ui_ko\" }}🌊 파도{{ else if has_flag \"toy_ui_ru\" }}🌊 Волны{{ else if has_flag \"toy_ui_zh\" }}🌊 波浪{{ else if lang == \"de\" }}🌊 Wellen{{ else if lang == \"es\" }}🌊 Olas{{ else if lang == \"fr\" }}🌊 Vagues{{ else if lang == \"ja\" }}🌊 波{{ else if lang == \"ko\" }}🌊 파도{{ else if lang == \"ru\" }}🌊 Волны{{ else if lang == \"zh\" }}🌊 波浪{{ else }}🌊 Waves{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_wave",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet {{ char }}, das Tempo in Wellen zu ändern: schnell, dann langsam, dann wieder schnell.){{ else if lang == \"es\" }}({{ user }} le pide a {{ char }} que varíe el ritmo en oleadas: rápido, luego lento, luego rápido otra vez.){{ else if lang == \"fr\" }}({{ user }} demande à {{ char }} de varier le rythme par vagues : vite, puis lentement, puis vite à nouveau.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}に、速く、ゆっくりと波のように変えてほしいと頼んだ）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}에게 빠르게, 느리게, 파도처럼 속도를 바꿔 달라고 부탁했다.){{ else if lang == \"ru\" }}({{ user }} просит {{ char }} менять темп волнами: быстро, потом медленно, потом снова быстро.){{ else if lang == \"zh\" }}（{{ user }}请{{ char }}像波浪一样变换速度，时快时慢。）{{ else }}({{ user }} asks {{ char }} to go in waves, fast, then slow, then fast again.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "2ca90f46-7b74-5bd6-82e9-d7ff746bfb5f",
+      "Name": "toy_btn_edging",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}⏳ Edging{{ else if has_flag \"toy_ui_en\" }}⏳ Edging{{ else if has_flag \"toy_ui_es\" }}⏳ Edging{{ else if has_flag \"toy_ui_fr\" }}⏳ Edging{{ else if has_flag \"toy_ui_ja\" }}⏳ 焦らし{{ else if has_flag \"toy_ui_ko\" }}⏳ 애태우기{{ else if has_flag \"toy_ui_ru\" }}⏳ На грани{{ else if has_flag \"toy_ui_zh\" }}⏳ 寸止{{ else if lang == \"de\" }}⏳ Edging{{ else if lang == \"es\" }}⏳ Edging{{ else if lang == \"fr\" }}⏳ Edging{{ else if lang == \"ja\" }}⏳ 焦らし{{ else if lang == \"ko\" }}⏳ 애태우기{{ else if lang == \"ru\" }}⏳ На грани{{ else if lang == \"zh\" }}⏳ 寸止{{ else }}⏳ Edging{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_edging",
+          "!toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} bittet {{ char }}, ihn immer wieder bis kurz vor den Höhepunkt zu bringen und dann innezuhalten.){{ else if lang == \"es\" }}({{ user }} le pide a {{ char }} que lo lleve hasta el borde del orgasmo y se detenga, una y otra vez.){{ else if lang == \"fr\" }}({{ user }} demande à {{ char }} de l'amener au bord de l'orgasme puis de s'arrêter, encore et encore.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}に、イく寸前で止めるのをくり返してほしいと頼んだ）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}에게 절정 직전에 멈추기를 되풀이해 달라고 부탁했다.){{ else if lang == \"ru\" }}({{ user }} просит {{ char }} снова и снова доводить его до самой грани и останавливаться.){{ else if lang == \"zh\" }}（{{ user }}请{{ char }}反复地让他快要高潮时停下来。）{{ else }}({{ user }} asks {{ char }} to bring him right to the edge and stop, over and over.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "cdabcdd4-34e4-5208-810e-f2e5c2be0c81",
+      "Name": "toy_btn_pat",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}🥰 Haare streicheln{{ else if has_flag \"toy_ui_en\" }}🥰 Stroke her hair{{ else if has_flag \"toy_ui_es\" }}🥰 Acariciarle el pelo{{ else if has_flag \"toy_ui_fr\" }}🥰 Caresser ses cheveux{{ else if has_flag \"toy_ui_ja\" }}🥰 髪をなでる{{ else if has_flag \"toy_ui_ko\" }}🥰 머리 쓰다듬기{{ else if has_flag \"toy_ui_ru\" }}🥰 Погладить волосы{{ else if has_flag \"toy_ui_zh\" }}🥰 抚摸头发{{ else if lang == \"de\" }}🥰 Haare streicheln{{ else if lang == \"es\" }}🥰 Acariciarle el pelo{{ else if lang == \"fr\" }}🥰 Caresser ses cheveux{{ else if lang == \"ja\" }}🥰 髪をなでる{{ else if lang == \"ko\" }}🥰 머리 쓰다듬기{{ else if lang == \"ru\" }}🥰 Погладить волосы{{ else if lang == \"zh\" }}🥰 抚摸头发{{ else }}🥰 Stroke her hair{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "Note": "{{ if lang == \"de\" }}({{ user }} streicht {{ char }} zärtlich über die Haare.){{ else if lang == \"es\" }}({{ user }} le acaricia el pelo a {{ char }} con ternura.){{ else if lang == \"fr\" }}({{ user }} caresse tendrement les cheveux de {{ char }}.){{ else if lang == \"ja\" }}（{{ user }}は{{ char }}の髪を優しくなでた）{{ else if lang == \"ko\" }}({{ user }}은(는) {{ char }}의 머리를 다정하게 쓰다듬었다.){{ else if lang == \"ru\" }}({{ user }} нежно гладит {{ char }} по волосам.){{ else if lang == \"zh\" }}（{{ user }}温柔地抚摸着{{ char }}的头发。）{{ else }}({{ user }} tenderly strokes {{ char }}'s hair.){{ end }}",
+        "SetFlags": [
+          "toy_reply"
+        ]
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "81badd35-2c10-59ee-948a-c530b188e42e",
+      "Name": "toy_btn_limit_up",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}➕ Erregung{{ else if has_flag \"toy_ui_en\" }}➕ Meter{{ else if has_flag \"toy_ui_es\" }}➕ Placer{{ else if has_flag \"toy_ui_fr\" }}➕ Plaisir{{ else if has_flag \"toy_ui_ja\" }}➕ 限界{{ else if has_flag \"toy_ui_ko\" }}➕ 절정도{{ else if has_flag \"toy_ui_ru\" }}➕ Возбуждение{{ else if has_flag \"toy_ui_zh\" }}➕ 快感{{ else if lang == \"de\" }}➕ Erregung{{ else if lang == \"es\" }}➕ Placer{{ else if lang == \"fr\" }}➕ Plaisir{{ else if lang == \"ja\" }}➕ 限界{{ else if lang == \"ko\" }}➕ 절정도{{ else if lang == \"ru\" }}➕ Возбуждение{{ else if lang == \"zh\" }}➕ 快感{{ else }}➕ Meter{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_spent",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "e00daeff-7de0-587e-b757-62d455096269",
+      "Name": "toy_btn_limit_down",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}➖ Erregung{{ else if has_flag \"toy_ui_en\" }}➖ Meter{{ else if has_flag \"toy_ui_es\" }}➖ Placer{{ else if has_flag \"toy_ui_fr\" }}➖ Plaisir{{ else if has_flag \"toy_ui_ja\" }}➖ 限界{{ else if has_flag \"toy_ui_ko\" }}➖ 절정도{{ else if has_flag \"toy_ui_ru\" }}➖ Возбуждение{{ else if has_flag \"toy_ui_zh\" }}➖ 快感{{ else if lang == \"de\" }}➖ Erregung{{ else if lang == \"es\" }}➖ Placer{{ else if lang == \"fr\" }}➖ Plaisir{{ else if lang == \"ja\" }}➖ 限界{{ else if lang == \"ko\" }}➖ 절정도{{ else if lang == \"ru\" }}➖ Возбуждение{{ else if lang == \"zh\" }}➖ 快感{{ else }}➖ Meter{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "",
+      "Effect": {
+        "MaxSentences": 0,
+        "MaxTokens": 0
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "4427f6c7-96bf-53e3-ac23-c4499d26536d",
+      "Name": "toy_btn_cum",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}💦 Kommen{{ else if has_flag \"toy_ui_en\" }}💦 Cum{{ else if has_flag \"toy_ui_es\" }}💦 Correrse{{ else if has_flag \"toy_ui_fr\" }}💦 Jouir{{ else if has_flag \"toy_ui_ja\" }}💦 イく{{ else if has_flag \"toy_ui_ko\" }}💦 절정{{ else if has_flag \"toy_ui_ru\" }}💦 Кончить{{ else if has_flag \"toy_ui_zh\" }}💦 高潮{{ else if lang == \"de\" }}💦 Kommen{{ else if lang == \"es\" }}💦 Correrse{{ else if lang == \"fr\" }}💦 Jouir{{ else if lang == \"ja\" }}💦 イく{{ else if lang == \"ko\" }}💦 절정{{ else if lang == \"ru\" }}💦 Кончить{{ else if lang == \"zh\" }}💦 高潮{{ else }}💦 Cum{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_mouth && !toy_came && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} erreicht seine Grenze und kommt in {{ char }}s Hand. Sie hält ihn sanft fest, bis es vorbei ist. Die Bewegung hört auf.){{ else if lang == \"es\" }}({{ user }} llega al límite y se corre en la mano de {{ char }}. Ella lo sujeta con suavidad hasta que termina. El movimiento se detiene.){{ else if lang == \"fr\" }}({{ user }} atteint sa limite et jouit dans la main de {{ char }}. Elle le tient doucement jusqu'à la fin. Le mouvement s'arrête.){{ else if lang == \"ja\" }}（{{ user }}は限界を迎え、{{ char }}の手の中で射精した。{{ char }}は終わるまで優しく握っていた。動きが止まった）{{ else if lang == \"ko\" }}({{ user }}은(는) 한계에 다다라 {{ char }}의 손 안에 사정했다. {{ char }}은(는) 끝날 때까지 부드럽게 쥐고 있었다. 움직임이 멈췄다.){{ else if lang == \"ru\" }}({{ user }} достигает предела и кончает {{ char }} в руку. Она нежно держит его, пока всё не закончится. Движение прекращается.){{ else if lang == \"zh\" }}（{{ user }}到达了极限，射在了{{ char }}的手里。她一直温柔地握着，直到结束。动作停了下来。）{{ else }}({{ user }} reaches his limit and comes in {{ char }}'s hand. She holds him gently until it is over. The motion stops.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "9e37e5dc-8a89-5124-ae63-249f0c931904",
+      "Name": "toy_btn_cum_again",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}💦 Kommen{{ else if has_flag \"toy_ui_en\" }}💦 Cum{{ else if has_flag \"toy_ui_es\" }}💦 Correrse{{ else if has_flag \"toy_ui_fr\" }}💦 Jouir{{ else if has_flag \"toy_ui_ja\" }}💦 イく{{ else if has_flag \"toy_ui_ko\" }}💦 절정{{ else if has_flag \"toy_ui_ru\" }}💦 Кончить{{ else if has_flag \"toy_ui_zh\" }}💦 高潮{{ else if lang == \"de\" }}💦 Kommen{{ else if lang == \"es\" }}💦 Correrse{{ else if lang == \"fr\" }}💦 Jouir{{ else if lang == \"ja\" }}💦 イく{{ else if lang == \"ko\" }}💦 절정{{ else if lang == \"ru\" }}💦 Кончить{{ else if lang == \"zh\" }}💦 高潮{{ else }}💦 Cum{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && !toy_mouth && toy_came && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}(Noch empfindlich vom letzten Mal, kommt {{ user }} ein weiteres Mal in {{ char }}s Hand, heftiger als zuvor. Die Bewegung hört auf.){{ else if lang == \"es\" }}(Todavía sensible por la vez anterior, {{ user }} se corre otra vez en la mano de {{ char }}, con más fuerza que antes. El movimiento se detiene.){{ else if lang == \"fr\" }}(Encore sensible de la fois précédente, {{ user }} jouit une nouvelle fois dans la main de {{ char }}, plus fort qu'avant. Le mouvement s'arrête.){{ else if lang == \"ja\" }}（さっきの余韻が残る敏感な体のまま、{{ user }}は{{ char }}の手の中で、さっき以上に激しくもう一度射精した。動きが止まった）{{ else if lang == \"ko\" }}(조금 전의 여운이 남은 민감한 몸 그대로, {{ user }}은(는) {{ char }}의 손 안에 아까보다 더 격렬하게 다시 한번 사정했다. 움직임이 멈췄다.){{ else if lang == \"ru\" }}(Тело ещё чувствительно после прошлого раза, и {{ user }} снова кончает {{ char }} в руку, сильнее, чем раньше. Движение прекращается.){{ else if lang == \"zh\" }}（身体还残留着刚才的余韵，格外敏感，{{ user }}再次射在了{{ char }}的手里，比刚才更加猛烈。动作停了下来。）{{ else }}(Still sensitive from the last time, {{ user }} comes once more in {{ char }}'s hand, harder than before. The motion stops.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "30fe95f5-c32d-56c2-85a1-180895d2dc63",
+      "Name": "toy_btn_cum_mouth",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}💦 Kommen{{ else if has_flag \"toy_ui_en\" }}💦 Cum{{ else if has_flag \"toy_ui_es\" }}💦 Correrse{{ else if has_flag \"toy_ui_fr\" }}💦 Jouir{{ else if has_flag \"toy_ui_ja\" }}💦 イく{{ else if has_flag \"toy_ui_ko\" }}💦 절정{{ else if has_flag \"toy_ui_ru\" }}💦 Кончить{{ else if has_flag \"toy_ui_zh\" }}💦 高潮{{ else if lang == \"de\" }}💦 Kommen{{ else if lang == \"es\" }}💦 Correrse{{ else if lang == \"fr\" }}💦 Jouir{{ else if lang == \"ja\" }}💦 イく{{ else if lang == \"ko\" }}💦 절정{{ else if lang == \"ru\" }}💦 Кончить{{ else if lang == \"zh\" }}💦 高潮{{ else }}💦 Cum{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && toy_mouth && !toy_came && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} erreicht seine Grenze und kommt in {{ char }}s Mund. Sie lässt ihn nicht los, bis es vorbei ist. Die Bewegung hört auf.){{ else if lang == \"es\" }}({{ user }} llega al límite y se corre en la boca de {{ char }}. Ella no se aparta hasta que termina. El movimiento se detiene.){{ else if lang == \"fr\" }}({{ user }} atteint sa limite et jouit dans la bouche de {{ char }}. Elle reste sur lui jusqu'à la fin. Le mouvement s'arrête.){{ else if lang == \"ja\" }}（{{ user }}は限界を迎え、{{ char }}の口の中で射精した。{{ char }}は終わるまで口を離さなかった。動きが止まった）{{ else if lang == \"ko\" }}({{ user }}은(는) 한계에 다다라 {{ char }}의 입안에 사정했다. {{ char }}은(는) 끝날 때까지 입을 떼지 않았다. 움직임이 멈췄다.){{ else if lang == \"ru\" }}({{ user }} достигает предела и кончает {{ char }} в рот. Она не отстраняется, пока всё не закончится. Движение прекращается.){{ else if lang == \"zh\" }}（{{ user }}到达了极限，射在了{{ char }}的嘴里。她直到结束都没有松口。动作停了下来。）{{ else }}({{ user }} reaches his limit and comes in {{ char }}'s mouth. She stays with him until it is over. The motion stops.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "b1ba6b5a-6916-5fc9-a695-f2fa2dac8876",
+      "Name": "toy_btn_cum_mouth_again",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}💦 Kommen{{ else if has_flag \"toy_ui_en\" }}💦 Cum{{ else if has_flag \"toy_ui_es\" }}💦 Correrse{{ else if has_flag \"toy_ui_fr\" }}💦 Jouir{{ else if has_flag \"toy_ui_ja\" }}💦 イく{{ else if has_flag \"toy_ui_ko\" }}💦 절정{{ else if has_flag \"toy_ui_ru\" }}💦 Кончить{{ else if has_flag \"toy_ui_zh\" }}💦 高潮{{ else if lang == \"de\" }}💦 Kommen{{ else if lang == \"es\" }}💦 Correrse{{ else if lang == \"fr\" }}💦 Jouir{{ else if lang == \"ja\" }}💦 イく{{ else if lang == \"ko\" }}💦 절정{{ else if lang == \"ru\" }}💦 Кончить{{ else if lang == \"zh\" }}💦 高潮{{ else }}💦 Cum{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "toy_inserted && toy_mouth && toy_came && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}(Noch empfindlich vom letzten Mal, kommt {{ user }} ein weiteres Mal in {{ char }}s Mund, heftiger als zuvor. Die Bewegung hört auf.){{ else if lang == \"es\" }}(Todavía sensible por la vez anterior, {{ user }} se corre otra vez en la boca de {{ char }}, con más fuerza que antes. El movimiento se detiene.){{ else if lang == \"fr\" }}(Encore sensible de la fois précédente, {{ user }} jouit une nouvelle fois dans la bouche de {{ char }}, plus fort qu'avant. Le mouvement s'arrête.){{ else if lang == \"ja\" }}（さっきの余韻が残る敏感な体のまま、{{ user }}は{{ char }}の口の中で、さっき以上に激しくもう一度射精した。動きが止まった）{{ else if lang == \"ko\" }}(조금 전의 여운이 남은 민감한 몸 그대로, {{ user }}은(는) {{ char }}의 입안에 아까보다 더 격렬하게 다시 한번 사정했다. 움직임이 멈췄다.){{ else if lang == \"ru\" }}(Тело ещё чувствительно после прошлого раза, и {{ user }} снова кончает {{ char }} в рот, сильнее, чем раньше. Движение прекращается.){{ else if lang == \"zh\" }}（身体还残留着刚才的余韵，格外敏感，{{ user }}再次射在了{{ char }}的嘴里，比刚才更加猛烈。动作停了下来。）{{ else }}(Still sensitive from the last time, {{ user }} comes once more in {{ char }}'s mouth, harder than before. The motion stops.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "9bb933a4-e441-5af1-a743-bfa14a2a3a1f",
+      "Name": "toy_btn_cum_out",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}💦 Kommen{{ else if has_flag \"toy_ui_en\" }}💦 Cum{{ else if has_flag \"toy_ui_es\" }}💦 Correrse{{ else if has_flag \"toy_ui_fr\" }}💦 Jouir{{ else if has_flag \"toy_ui_ja\" }}💦 イく{{ else if has_flag \"toy_ui_ko\" }}💦 절정{{ else if has_flag \"toy_ui_ru\" }}💦 Кончить{{ else if has_flag \"toy_ui_zh\" }}💦 高潮{{ else if lang == \"de\" }}💦 Kommen{{ else if lang == \"es\" }}💦 Correrse{{ else if lang == \"fr\" }}💦 Jouir{{ else if lang == \"ja\" }}💦 イく{{ else if lang == \"ko\" }}💦 절정{{ else if lang == \"ru\" }}💦 Кончить{{ else if lang == \"zh\" }}💦 高潮{{ else }}💦 Cum{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_inserted && !toy_came && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}(Noch bevor {{ char }} ihn überhaupt berührt hat, ist allein das Necken zu viel, und {{ user }} kommt direkt vor ihren Augen.){{ else if lang == \"es\" }}(Antes incluso de que {{ char }} lo toque, la provocación por sí sola es demasiado, y {{ user }} se corre delante de sus ojos.){{ else if lang == \"fr\" }}(Avant même que {{ char }} l'ait touché, la provocation suffit à le faire basculer, et {{ user }} jouit sous ses yeux.){{ else if lang == \"ja\" }}（まだ触れてもいないのに、焦らされただけで{{ user }}は限界を迎え、{{ char }}の目の前で射精した）{{ else if lang == \"ko\" }}(아직 손도 대지 않았는데, 애태우는 것만으로 {{ user }}은(는) 한계에 다다라 {{ char }}의 눈앞에서 사정했다.){{ else if lang == \"ru\" }}({{ char }} ещё даже не прикоснулась к нему, но одного поддразнивания оказывается слишком много, и {{ user }} кончает прямо у неё на глазах.){{ else if lang == \"zh\" }}（明明还没有碰到他，光是被挑逗，{{ user }}就到达了极限，在{{ char }}眼前射了出来。）{{ else }}(Before {{ char }} has even touched him, the teasing alone is too much, and {{ user }} comes in front of her eyes.){{ end }}"
+      }
+    },
+    {
+      "EvaluateNextEvent": false,
+      "Id": "00a36ff4-1742-5b61-9e31-8b94ed00316d",
+      "Name": "toy_btn_cum_out_again",
+      "Timing": 4,
+      "Description": "{{ if has_flag \"toy_ui_de\" }}💦 Kommen{{ else if has_flag \"toy_ui_en\" }}💦 Cum{{ else if has_flag \"toy_ui_es\" }}💦 Correrse{{ else if has_flag \"toy_ui_fr\" }}💦 Jouir{{ else if has_flag \"toy_ui_ja\" }}💦 イく{{ else if has_flag \"toy_ui_ko\" }}💦 절정{{ else if has_flag \"toy_ui_ru\" }}💦 Кончить{{ else if has_flag \"toy_ui_zh\" }}💦 高潮{{ else if lang == \"de\" }}💦 Kommen{{ else if lang == \"es\" }}💦 Correrse{{ else if lang == \"fr\" }}💦 Jouir{{ else if lang == \"ja\" }}💦 イく{{ else if lang == \"ko\" }}💦 절정{{ else if lang == \"ru\" }}💦 Кончить{{ else if lang == \"zh\" }}💦 高潮{{ else }}💦 Cum{{ end }}",
+      "Disabled": false,
+      "Once": false,
+      "FlagsFilter": "!toy_inserted && toy_came && !toy_spent",
+      "Effect": {
+        "MaxSentences": 2,
+        "MaxTokens": 0,
+        "SetFlags": [
+          "toypace_toy_stop",
+          "!toypace_toy_tease",
+          "!toypace_toy_tip",
+          "!toypace_toy_slow",
+          "!toypace_toy_deep_slow",
+          "!toypace_toy_base",
+          "!toypace_toy_medium",
+          "!toypace_toy_riding",
+          "!toypace_toy_wave",
+          "!toypace_toy_pulse",
+          "!toypace_toy_build_up",
+          "!toypace_toy_fast",
+          "!toypace_toy_edging",
+          "!toypace_toy_playful",
+          "!toypace_toy_intense",
+          "!toypace_toy_squeeze",
+          "!toypace_toy_climax",
+          "!toypace_toy_afterglow",
+          "toy_reply"
+        ],
+        "Note": "{{ if lang == \"de\" }}({{ user }} ist vom letzten Mal noch so empfindlich, dass allein das Necken genügt: Er kommt noch einmal direkt vor {{ char }}s Augen.){{ else if lang == \"es\" }}({{ user }} sigue tan sensible por la vez anterior que le basta con la provocación, y se corre una vez más delante de los ojos de {{ char }}.){{ else if lang == \"fr\" }}({{ user }} est encore si sensible de la fois précédente que la provocation suffit : il jouit encore une fois sous les yeux de {{ char }}.){{ else if lang == \"ja\" }}（さっきの余韻が残る敏感な体は、焦らされただけでまた限界を迎えた。{{ user }}は{{ char }}の目の前で、もう一度射精した）{{ else if lang == \"ko\" }}(조금 전의 여운이 남은 민감한 몸은 애태우는 것만으로 또다시 한계에 다다랐다. {{ user }}은(는) {{ char }}의 눈앞에서 다시 한번 사정했다.){{ else if lang == \"ru\" }}(Тело ещё так чувствительно после прошлого раза, что хватает одного поддразнивания: {{ user }} ещё раз кончает на глазах у {{ char }}.){{ else if lang == \"zh\" }}（身体还残留着刚才的余韵，格外敏感，光是被挑逗就又一次到达了极限。{{ user }}在{{ char }}眼前再次射了出来。）{{ else }}(Still so sensitive from the last time that the teasing alone is enough, {{ user }} comes once more in front of {{ char }}'s eyes.){{ end }}"
+      }
+    }
+  ],
+  "Name": "Stroker Play with Intiface (HJ & BJ)",
+  "Readme": "A scenario that links Voxta to a stroker (The Handy, etc.) through Intiface Central.\n\nRequires:\n- Intiface Central (free), running with its server started\n- a stroker that Intiface supports\n- the Stroke Sync module\n\nPremise: you sit on a chair and the character kneels in front of you, not touching you yet. She starts when she wants to (the AI reads it from her reply) or when you press \"🖐 Hand\" or \"👄 Mouth\". The same buttons switch between the two later, and she may switch by herself. The device's up/down matches her strokes: up is the tip, down is the base.\n\n1. Start Intiface Central, connect your device, and turn on Stroke Sync in the character's Augmentations\n2. Start a chat with any character using this scenario\n3. The AI picks a motion to match her replies. The on-screen buttons switch it too, and she answers when you press one\n4. The climax meter (0-100) is yours. Raise or lower it with ➕ ➖ or by voice (\"feels good\", \"I'm close\", \"wait\"...). At 100 you come and the motion stops\n5. Her voice sounds muffled while her mouth is moving on you\n\nLanguage: the buttons and the meter follow the Language setting of the Stroke Sync module (8 languages). What goes into the conversation follows the character's language.",
+  "Version": "1.1.4",
+  "DateCreated": "2026-12-16T00:00:00+00:00",
+  "DateModified": "2026-12-16T00:00:00+00:00",
+  "Id": "9e4ed10b-e459-5c80-b413-b35aa2fb263b"
+}

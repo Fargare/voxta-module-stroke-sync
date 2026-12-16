@@ -1,0 +1,49 @@
+{
+  "buttons": {
+    "start_hand": "🖐 Hand",
+    "start_mouth": "👄 Mouth",
+    "let_go": "🌙 Let go",
+    "pat": "🥰 Stroke her hair"
+  },
+  "notes": {
+    "start_hand": "({{ user }} takes {{ char }}'s hand and wraps it around him. She slowly starts to stroke.)",
+    "start_mouth": "({{ user }} gently draws {{ char }}'s head closer, and she takes him into her mouth. She slowly starts to move.)",
+    "to_hand": "({{ user }} asks for her hand. {{ char }} lets him slip out of her mouth and goes on with her hand at the same pace.)",
+    "to_mouth": "({{ user }} asks for her mouth. {{ char }} leans in, takes him into her mouth, and goes on at the same pace.)",
+    "let_go": "({{ user }} is done for now, and {{ char }} lets go of him. She stays kneeling between his knees.)",
+    "toy_stop": "({{ user }} asks {{ char }} to stop for a moment, and she holds still.)",
+    "toy_slow": "({{ user }} asks {{ char }} to go slow and deep.)",
+    "toy_medium": "({{ user }} asks {{ char }} for a steady rhythm.)",
+    "toy_fast": "({{ user }} asks {{ char }} to go faster.)",
+    "toy_intense": "({{ user }} can't hold back anymore and begs {{ char }} to go as fast as she can.)",
+    "toy_wave": "({{ user }} asks {{ char }} to go in waves, fast, then slow, then fast again.)",
+    "toy_edging": "({{ user }} asks {{ char }} to bring him right to the edge and stop, over and over.)",
+    "pat": "({{ user }} tenderly strokes {{ char }}'s hair.)",
+    "climax": "({{ user }} reaches his limit and comes in {{ char }}'s hand. She holds him gently until it is over. The motion stops.)",
+    "climax_mouth": "({{ user }} reaches his limit and comes in {{ char }}'s mouth. She stays with him until it is over. The motion stops.)",
+    "climax_outside": "(Before {{ char }} has even touched him, the teasing alone is too much, and {{ user }} comes in front of her eyes.)",
+    "climax_again": "(Still sensitive from the last time, {{ user }} comes once more in {{ char }}'s hand, harder than before. The motion stops.)",
+    "climax_mouth_again": "(Still sensitive from the last time, {{ user }} comes once more in {{ char }}'s mouth, harder than before. The motion stops.)",
+    "climax_outside_again": "(Still so sensitive from the last time that the teasing alone is enough, {{ user }} comes once more in front of {{ char }}'s eyes.)"
+  },
+  "react": {
+    "30": "({{ user }} is really starting to feel it. React to it.)",
+    "60": "({{ user }} is getting close to climax. React to it.)",
+    "80": "({{ user }} is right on the edge, desperately holding back. React to it.)"
+  },
+  "react_again": {
+    "30": "({{ user }} has already come once, and his sensitive body is starting to feel it again. React to it, with that in mind.)",
+    "60": "({{ user }} has already come before, and is getting close to climax again. React to it, with that in mind.)",
+    "80": "({{ user }} has already come before, and is right on the edge again, desperately holding back. React to it, with that in mind.)"
+  },
+  "window": {
+    "notInserted": "not touching yet (she is kneeling in front of you)",
+    "pulledOut": "let go (she is kneeling in front of you)",
+    "hint": "At 100 you come and the motion stops",
+    "recovering": "You came. Recovering: {0}s"
+  },
+  "paces": {
+    "toy_riding": "slow up, quick down",
+    "toy_squeeze": "squeezing tight"
+  }
+}

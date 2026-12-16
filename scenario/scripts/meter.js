@@ -35,7 +35,8 @@ function setting(name) {
 
 // screen: language -> texts of the window, with paces: flag of each motion -> its name
 // talk: what goes into the conversation, as templates that follow the character's language
-export function startMeter({ screen, talk, stopFlags }) {
+// solo: the meter is his alone; she only brings him there
+export function startMeter({ screen, talk, stopFlags, solo = false }) {
   const state = { generating: false, speaking: false, reactTo: 0, reactTimer: null, recoverTimer: null, recoverAt: 0, pace: "", linkFrom: 0, drawn: "" };
   const value = () => chat.get("toy_meter", 0);
   const climaxes = () => chat.get("toy_climaxes", 0);
@@ -59,7 +60,27 @@ export function startMeter({ screen, talk, stopFlags }) {
     return text.link.missing;
   }
 
+  function soloContext(v) {
+    const before = climaxes() - (v >= 100 ? 1 : 0); // without the one that is happening now
+    const now =
+      v >= 100
+        ? `He has just climaxed${before > 0 ? ` AGAIN: he had already come ${times(before)} earlier in this same encounter` : ""}. ` +
+          "The device has stopped; he is spent and oversensitive, and needs a little time to recover before anything starts again."
+        : v >= 80 ? "He is on the very edge, barely holding back; a little more and he will come."
+        : v >= 60 ? "He is getting close to climax."
+        : v >= 30 ? "He is clearly aroused and feeling it."
+        : "He is still far from his limit.";
+    return `The user's climax meter is ${v}/100; at 100 he climaxes. It is his alone: she does not climax with him, but she ` +
+      `notices every sign of it and enjoys what she does to him. ${now} Her words and reactions must match this meter. ` +
+      "She may tease, slow down to make it last, or finish him off." +
+      (before > 0 && v < 100
+        ? ` IMPORTANT: he has already climaxed ${times(before)} earlier in this same encounter, rested, and they went on. ` +
+          "Both remember it, and he is still sensitive from it. Never treat it as the first time."
+        : "");
+  }
+
   function context(v) {
+    if (solo) return soloContext(v);
     const before = climaxes() - (v >= 100 ? 1 : 0); // without the one that is happening now
     let now;
     if (v >= 100 && before > 0)
@@ -170,8 +191,8 @@ export function startMeter({ screen, talk, stopFlags }) {
       const again = climaxes() > 0;
       chat.set("toy_climaxes", climaxes() + 1);
       if (source === "button") {
-        const inside = chat.hasFlag("toy_inserted");
-        chat.note(again ? (inside ? talk.cumAgain : talk.cumOutAgain) : inside ? talk.cum : talk.cumOut);
+        const where = !chat.hasFlag("toy_inserted") ? "cumOut" : solo && chat.hasFlag("toy_mouth") ? "cumMouth" : "cum";
+        chat.note(talk[where + (again ? "Again" : "")]);
         chat.setFlag("toy_reply");
       }
     } else if (source === "button") {

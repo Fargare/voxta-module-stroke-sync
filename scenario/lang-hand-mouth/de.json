@@ -1,0 +1,49 @@
+{
+  "buttons": {
+    "start_hand": "🖐 Hand",
+    "start_mouth": "👄 Mund",
+    "let_go": "🌙 Loslassen",
+    "pat": "🥰 Haare streicheln"
+  },
+  "notes": {
+    "start_hand": "({{ user }} nimmt {{ char }}s Hand und legt sie um sein Glied. Langsam beginnt sie, ihn zu streicheln.)",
+    "start_mouth": "({{ user }} zieht {{ char }}s Kopf sanft zu sich heran, und sie nimmt ihn in den Mund. Langsam beginnt sie, sich zu bewegen.)",
+    "to_hand": "({{ user }} bittet sie, mit der Hand weiterzumachen. {{ char }} lässt ihn aus ihrem Mund gleiten und macht im gleichen Tempo mit der Hand weiter.)",
+    "to_mouth": "({{ user }} bittet sie, den Mund zu nehmen. {{ char }} beugt sich vor, nimmt ihn in den Mund und macht im gleichen Tempo weiter.)",
+    "let_go": "({{ user }} hat fürs Erste genug, und {{ char }} lässt ihn los. Sie bleibt zwischen seinen Knien auf dem Boden knien.)",
+    "toy_stop": "({{ user }} bittet {{ char }}, kurz aufzuhören, und sie hält still.)",
+    "toy_slow": "({{ user }} bittet {{ char }}, es langsam und tief zu machen.)",
+    "toy_medium": "({{ user }} bittet {{ char }} um einen gleichmäßigen Rhythmus.)",
+    "toy_fast": "({{ user }} bittet {{ char }}, schneller zu machen.)",
+    "toy_intense": "({{ user }} hält es nicht mehr aus und fleht {{ char }} an, so schnell zu machen, wie sie kann.)",
+    "toy_wave": "({{ user }} bittet {{ char }}, das Tempo in Wellen zu ändern: schnell, dann langsam, dann wieder schnell.)",
+    "toy_edging": "({{ user }} bittet {{ char }}, ihn immer wieder bis kurz vor den Höhepunkt zu bringen und dann innezuhalten.)",
+    "pat": "({{ user }} streicht {{ char }} zärtlich über die Haare.)",
+    "climax": "({{ user }} erreicht seine Grenze und kommt in {{ char }}s Hand. Sie hält ihn sanft fest, bis es vorbei ist. Die Bewegung hört auf.)",
+    "climax_mouth": "({{ user }} erreicht seine Grenze und kommt in {{ char }}s Mund. Sie lässt ihn nicht los, bis es vorbei ist. Die Bewegung hört auf.)",
+    "climax_outside": "(Noch bevor {{ char }} ihn überhaupt berührt hat, ist allein das Necken zu viel, und {{ user }} kommt direkt vor ihren Augen.)",
+    "climax_again": "(Noch empfindlich vom letzten Mal, kommt {{ user }} ein weiteres Mal in {{ char }}s Hand, heftiger als zuvor. Die Bewegung hört auf.)",
+    "climax_mouth_again": "(Noch empfindlich vom letzten Mal, kommt {{ user }} ein weiteres Mal in {{ char }}s Mund, heftiger als zuvor. Die Bewegung hört auf.)",
+    "climax_outside_again": "({{ user }} ist vom letzten Mal noch so empfindlich, dass allein das Necken genügt: Er kommt noch einmal direkt vor {{ char }}s Augen.)"
+  },
+  "react": {
+    "30": "({{ user }} spürt es jetzt richtig. Reagiere darauf.)",
+    "60": "({{ user }} nähert sich dem Höhepunkt. Reagiere darauf.)",
+    "80": "({{ user }} ist kurz davor zu kommen und hält sich verzweifelt zurück. Reagiere darauf.)"
+  },
+  "react_again": {
+    "30": "({{ user }} ist vorhin schon gekommen, und sein empfindlicher Körper spürt es jetzt wieder. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.)",
+    "60": "({{ user }} ist vorhin schon gekommen und nähert sich nun wieder dem Höhepunkt. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.)",
+    "80": "({{ user }} ist vorhin schon gekommen, steht nun wieder kurz davor und hält sich verzweifelt zurück. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.)"
+  },
+  "window": {
+    "notInserted": "noch keine Berührung (sie kniet vor dir)",
+    "pulledOut": "losgelassen (sie kniet vor dir)",
+    "hint": "Bei 100 kommst du, und die Bewegung stoppt",
+    "recovering": "Du bist gekommen. Erholung: {0} s"
+  },
+  "paces": {
+    "toy_riding": "langsam hoch, schnell runter",
+    "toy_squeeze": "fest umschlossen"
+  }
+}

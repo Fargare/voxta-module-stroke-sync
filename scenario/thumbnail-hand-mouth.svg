@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="768" viewBox="0 0 1152 768" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1152" height="768" fill="#0b122b"/>
+
+  <g transform="translate(-48 6)">
+  <g transform="translate(24 0)">
+  <!-- chair -->
+  <path d="M176 290 V672 M176 548 H340 V672" stroke="#5f6ea3" stroke-width="24"/>
+
+  <!-- him: sitting -->
+  <circle cx="262" cy="186" r="52" fill="#fff"/>
+  <path d="M250 308 V478" stroke="#fff" stroke-width="84"/>
+  <path d="M254 490 H404 L412 654" stroke="#fff" stroke-width="60"/>
+
+  <!-- her: kneeling on the floor in front of him, hand on his knee; dark lines keep the limbs apart -->
+  <g transform="translate(-126 0)">
+  <circle cx="575" cy="281" r="54" fill="#ffaebd"/>
+  <path d="M616 388 L660 522" stroke="#ffaebd" stroke-width="84"/>
+  <path d="M662 536 L610 655 H762" stroke="#ffaebd" stroke-width="58"/>
+  <path d="M552 462 L486 474" stroke="#0b122b" stroke-width="64"/>
+  <path d="M584 430 L566 468 L520 471" stroke="#0b122b" stroke-width="58"/>
+  <path d="M606 386 L566 468 L486 474" stroke="#ffaebd" stroke-width="42"/>
+  </g>
+  </g>
+
+  <!-- radio waves from her to the ring -->
+  <g transform="translate(660 384) scale(.8) translate(-584 -384)">
+  <path d="M631 344 A62 62 0 0 1 631 424 M677 306 A122 122 0 0 1 677 462 M723 267 A182 182 0 0 1 723 501 M769 228 A242 242 0 0 1 769 540" stroke="#ff1f8f" stroke-width="22" opacity=".4" filter="url(#glow)"/>
+  <circle cx="584" cy="384" r="17" fill="#ff1f8f"/>
+  <g stroke="#ff1f8f" stroke-width="18">
+    <path d="M631 344 A62 62 0 0 1 631 424" opacity="1"/>
+    <path d="M677 306 A122 122 0 0 1 677 462" opacity="0.85"/>
+    <path d="M723 267 A182 182 0 0 1 723 501" opacity="0.7"/>
+    <path d="M769 228 A242 242 0 0 1 769 540" opacity="0.55"/>
+  </g>
+  </g>
+
+  <!-- the device -->
+  <g transform="translate(22 0)">
+  <rect x="902" y="190" width="92" height="388" rx="46" fill="#fff"/>
+  <rect x="872" y="344" width="152" height="80" rx="26" fill="#ff1f8f" stroke="#0b122b" stroke-width="12"/>
+  </g>
+
+  <!-- both go up and down together -->
+  <g stroke="#ff1f8f" stroke-width="11">
+    <path transform="translate(26 20)" d="M572 218 V144 M548 168 L572 144 L596 168 M572 244 V318 M548 294 L572 318 L596 294"/>
+    <path transform="translate(22 0)" d="M1056 371 V297 M1032 321 L1056 297 L1080 321 M1056 397 V471 M1032 447 L1056 471 L1080 447"/>
+  </g>
+  </g>
+</svg>

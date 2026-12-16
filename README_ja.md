@@ -8,8 +8,10 @@
 <img src="Voxta.Modules.StrokeSync/Assets/logo.svg" width="128" alt="Stroke Sync のロゴ">
 
 [Voxta](https://voxta.ai/) のチャットに合わせて、ストローカー（The Handy など）を動かすモジュールです。デバイスとは
-[Intiface Central](https://intiface.com/central/) を通してつながります。どのキャラクターでも遊べるシナリオ
-「**Stroker Play with Intiface**」が付いています。
+[Intiface Central](https://intiface.com/central/) を通してつながります。どのキャラクターでも遊べるシナリオが2つ付いています。
+
+- **Stroker Play with Intiface**: キャラクターがあなたにまたがる、騎乗位のシナリオ
+- **Stroker Play with Intiface (HJ & BJ)**: キャラクターがあなたの前に膝をつき、手や口でするシナリオ
 
 **成人向けです。** 18歳未満の方は使わないでください。
 
@@ -17,7 +19,8 @@
 
 - キャラクターの返答に合わせて、AI が16種類の動き（ゆっくり、速く、寸止めなど）から選び、デバイスが動きます
 - チャット画面のボタンでも動きを変えられます。押すとキャラクターが反応します
-- 二人で一つの限界ゲージがあり、ボタンや話した内容で上下します。100 になると二人一緒にイって、デバイスが止まります
+- 限界ゲージがあり、ボタンや話した内容で上下します。100 になるとイって、デバイスが止まります。騎乗位では二人一緒に、
+  HJ & BJ ではあなただけがイきます
 - デバイスが動かないときは、ゲージのウインドウに理由が出ます
 
 ボタンとゲージは、日本語、英語、ドイツ語、スペイン語、フランス語、韓国語、ロシア語、簡体字中国語で表示できます。
@@ -36,7 +39,7 @@
 2. **Intiface Central を起動**し、**Start Server** を押してストローカーを接続します
 3. **キャラクターで有効にする:** キャラクターの編集画面で **Augmentations** タブを開き、**Stroke Sync** を追加します。
    キャラクターごとに1回必要です
-4. そのキャラクターとシナリオ「**Stroker Play with Intiface**」で、**新しいチャットを始めます**
+4. そのキャラクターと、2つのシナリオのどちらかで、**新しいチャットを始めます**
 
 ゲージのウインドウは **Stage** 表示でだけ出るので、チャットを開くと自動で Stage になります。チャット上部から別の表示に切り替えることもできます。
 ウインドウを **×** で閉じても、新しいチャットを始めるとまた表示されます。
@@ -46,6 +49,8 @@
 チャットを始めると、デバイスがゆっくり一番上まで動きます。そこが開始位置です。
 
 ## 遊び方
+
+### Stroker Play with Intiface
 
 キャラクターはあなたにまたがっていますが、まだ挿入していません。キャラクターが望んだとき（返答から AI が判断）か、
 **🍆 挿入** を押したときに挿入し、動き始めます。デバイスの上下は、キャラクターが腰を浮かせる・落とす動きに合っています。
@@ -62,6 +67,22 @@
 **ゲージ**は、「気持ちいい」「イきそう」「待って」「イく」など、はっきり言葉にしたときにも動きます。30、60、80 を超えると
 キャラクターが反応します。100 になると二人一緒にイって、デバイスはしばらく休みます。そのあとは続けられ、キャラクターは
 さっきイったことを覚えています。
+
+### Stroker Play with Intiface (HJ & BJ)
+
+あなたは椅子に座り、キャラクターはその前に膝をついています。まだ触れていません。キャラクターが望んだときか、**🖐 手で** または
+**👄 口で** を押したときに始まります。デバイスの上下は手や口の動きに合っていて、上が先端、下が根元です。
+
+動きのボタン、➕ ➖、💦 は上と同じです。違うのは次のボタンです。
+
+| ボタン | 出るとき | はたらき |
+|---|---|---|
+| 🖐 手で、👄 口で | 始める前 | ゆっくり動き始める |
+| 🖐 手で、👄 口で のどちらか | 始めたあと | 同じペースのまま、もう一方に切り替える。キャラクターが自分で切り替えることもある |
+| 🥰 髪をなでる | いつでも | キャラクターが反応する。動きは変わらない |
+| 🌙 離す | 絶頂後の休憩中 | 始める前の状態に戻り、デバイスは一番上へ動く |
+
+口で動いている間は、キャラクターの声がこもって聞こえます。止まっているときと、イったあとは普通の声です。
 
 ## 設定
 
@@ -115,7 +136,7 @@
 ```
 dotnet build Voxta.Modules.StrokeSync
 dotnet test tests/Voxta.Modules.StrokeSync.Tests
-node --test scenario/scripts/meter.test.mjs
+node --test scenario/scripts/meter.test.mjs scenario/scripts/voice.test.mjs
 ```
 
 ビルドしたものを試すには、**Module Sources → Local development modules** に `Voxta.Modules.StrokeSync` フォルダーを追加します。
@@ -123,10 +144,13 @@ node --test scenario/scripts/meter.test.mjs
 | 場所 | 内容 |
 |---|---|
 | `Voxta.Modules.StrokeSync/Assets/actions.json` | 動きの定義 |
-| `scenario/lang/` | すべての文。言語ごとに1ファイル |
+| `scenario/lang/` | 画面と会話の文。言語ごとに1ファイル |
+| `scenario/lang-hand-mouth/` | HJ & BJ で違う文 |
 | `scenario/scripts/meter.js` | 限界ゲージ |
-| `scenario/thumbnail.svg` | シナリオの画像 `thumbnail.png` の元データ |
-| `scenario/build_scenario.py` | シナリオを作る |
+| `scenario/scripts/voice.js` | HJ & BJ のこもった声 |
+| `scenario/thumbnail*.svg` | シナリオの画像（同じ名前の `.png`）の元データ |
+| `scenario/build_scenario.py` | 2つのシナリオを作る |
+| `scenario/hand_mouth.py` | HJ & BJ で違うところ |
 | `scenario/pack.py` | 予備の Voxta を使い、モジュール用のパッケージにする |
 
 シナリオや動きを変えたら、`module.json` の `version` を上げ、`build_scenario.py`、`pack.py`、ビルドの順に実行してください。

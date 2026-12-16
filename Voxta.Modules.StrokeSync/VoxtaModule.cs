@@ -16,7 +16,7 @@ public class VoxtaModule : IVoxtaModule
     public static readonly AugmentationKeyDescriptor Augmentation = new(
         AugmentationKey,
         "Stroke Sync",
-        "Moves a stroker in step with the chat. Use it with the Stroker Play with Intiface scenario, which comes with it."
+        "Moves a stroker in step with the chat. Use it with one of the Stroker Play with Intiface scenarios, which come with it."
     );
 
     public void Configure(IVoxtaModuleBuilder builder)
@@ -35,7 +35,7 @@ public class VoxtaModule : IVoxtaModule
             Pricing = ServiceDefinitionPricing.Free,
             Hosting = ServiceDefinitionHosting.Builtin,
             Notes = "Moves a stroker (The Handy and other Intiface stroke devices) in step with the chat. "
-                    + "Needs Intiface Central. Comes with the Stroker Play with Intiface scenario, in 8 languages.",
+                    + "Needs Intiface Central. Comes with two Stroker Play with Intiface scenarios, in 8 languages.",
             Augmentations = [Augmentation],
             Logo = ModuleLogo.EmbeddedResource(typeof(VoxtaModule), "Assets.logo.svg"),
             ModuleInstallationProviderType = typeof(ServiceInstallationProvider),

@@ -1,5 +1,6 @@
 """
-Builds the "Stroker Play" scenario of the module: one scenario for every language.
+Builds the scenarios of the module: "Stroker Play" here, the one with hand and mouth in hand_mouth.py. Each is one
+scenario for every language.
 
     python scenario/build_scenario.py            writes the scenario to scenario/out (then run pack.py)
     python scenario/build_scenario.py --check    fails when it is out of date
@@ -215,15 +216,20 @@ def said(group: str, key: str = "") -> str:
     return in_chat({lang: tx[group][key] if key else tx[group] for lang, tx in TEXT.items()})
 
 
-def index_script(pace_names: list[str]) -> str:
-    stop = [FLAG_PREFIX + "toy_stop"] + [f"!{FLAG_PREFIX}{n}" for n in pace_names if n != "toy_stop"]
+def stroker_play_script(pace_names: list[str]) -> str:
     talk = {"cum": said("notes", "climax"), "cumOut": said("notes", "climax_outside"),
             "cumAgain": said("notes", "climax_again"), "cumOutAgain": said("notes", "climax_outside_again"),
             "react": {at: said("react", at) for at in TEXT[FALLBACK]["react"]},
             "reactAgain": {at: said("react_again", at) for at in TEXT[FALLBACK]["react_again"]}}
+    return index_script(pace_names, TEXT, talk)
+
+
+def index_script(pace_names: list[str], text: dict, talk: dict, *, solo=False, new_chat=()) -> str:
+    stop = [FLAG_PREFIX + "toy_stop"] + [f"!{FLAG_PREFIX}{n}" for n in pace_names if n != "toy_stop"]
     meter = {"screen": {lang: dict(tx["window"], paces={FLAG_PREFIX + n: tx["paces"][n] for n in pace_names})
-                        for lang, tx in TEXT.items()},
-             "talk": talk, "stopFlags": stop}
+                        for lang, tx in text.items()},
+             "talk": talk, "stopFlags": stop, **({"solo": True} if solo else {})}
+    cleared = "".join(f', "!{flag}"' for flag in (INSERT_FLAG, OUT_FLAG, *new_chat))[2:]
     return f"""import {{ chat }} from "@voxta";
 import "../base/index"; // the default Voxta UI scenario (avatars, expressions)
 import {{ startMeter }} from "./meter";
@@ -237,7 +243,7 @@ function begin() {{
 chat.addEventListener("init", begin);
 // Only a new chat: a resumed one keeps its position, and the meter window closed if the user closed it.
 chat.addEventListener("start", () => {{
-  chat.setFlags("!{INSERT_FLAG}", "!{OUT_FLAG}");
+  chat.setFlags({cleared});
   chat.appTrigger("ShowHud"); // the app remembers the window's X for every later chat
 }});
 
@@ -260,11 +266,8 @@ def button(key, name, filt, eff, **more):
             "Description": label(key), "Disabled": False, "Once": False, "FlagsFilter": filt, "Effect": eff, **more}
 
 
-def build(actions_path: Path) -> str:
-    actions = json.loads(actions_path.read_text(encoding="utf-8"))["actions"]
+def build(actions: list[dict]) -> str:
     pace_names = [a["name"] for a in actions if not a.get("keep")]
-    scenario_id = uid("scenario")
-    now = CREATED
 
     def action(name, desc, timing, layer, filt, eff):
         return {"Layer": layer, "Arguments": [], "FinalLayer": False, "Id": uid("action:" + name), "Name": name,
@@ -321,44 +324,60 @@ def build(actions_path: Path) -> str:
         contexts.append(ctx("toy_now_" + n, PACE_TEXT.get(n, next(a.get("description", "") for a in actions
                                                                   if a["name"] == n)), FLAG_PREFIX + n))
 
+    return scenario_json(NAME, DESCRIPTION, README, uid("scenario"), sc_actions, contexts, events,
+                         {"index": stroker_play_script(pace_names),
+                          "meter": (HERE / "scripts" / "meter.js").read_text(encoding="utf-8")})
+
+
+def scenario_json(name, description, readme, scenario_id, actions, contexts, events, scripts: dict[str, str]) -> str:
     scenario = {
         "ParentId": VOXTA_UI_SCENARIO, "Client": "Voxta.Talk",
         "AppConfiguration": {"Voxta.Talk": {"view": "stage"}},  # the meter window shows only there
-        "Creator": "fargare", "Description": DESCRIPTION, "Variables": [],
-        "SharedScripts": [{"Name": "index", "Content": index_script(pace_names)},
-                          {"Name": "meter", "Content": (HERE / "scripts" / "meter.js").read_text(encoding="utf-8")}],
-        "Actions": sc_actions, "Contexts": contexts, "ExplicitContent": 1, "ChatFlow": 0, "ChatStyle": 4,
+        "Creator": "fargare", "Description": description, "Variables": [],
+        "SharedScripts": [{"Name": n, "Content": content} for n, content in scripts.items()],
+        "Actions": actions, "Contexts": contexts, "ExplicitContent": 1, "ChatFlow": 0, "ChatStyle": 4,
         "Template": "", "Messages": "", "SystemPromptOverrideType": 0, "MemoryBooks": [], "Roles": [],
-        "Events": events, "Name": NAME, "Readme": README, "Version": VERSION,
-        "DateCreated": now, "DateModified": now, "Id": scenario_id,
+        "Events": events, "Name": name, "Readme": readme, "Version": VERSION,
+        "DateCreated": CREATED, "DateModified": CREATED, "Id": scenario_id,
     }
     return json.dumps(scenario, ensure_ascii=False, indent=2) + "\n"
 
 
-OUT = HERE / "out" / "StrokerPlay.json"
-PAK = MODULE / "Assets" / "StrokerPlay.voxpak"
-THUMBNAIL = HERE / "thumbnail.png"  # 576x384, from thumbnail.svg
-PACKED = HERE / "out" / "packed.json"  # pack.py notes here which scenario the .voxpak was made from
+class Output:
+    """The files of one scenario. pack.py turns the .json and the picture into the .voxpak."""
+
+    def __init__(self, name: str, thumbnail: str):
+        self.name = name
+        self.json = HERE / "out" / f"{name}.json"
+        self.pak = MODULE / "Assets" / f"{name}.voxpak"
+        self.files = {"thumbnail.png": HERE / thumbnail}  # path in the package -> file. 576x384, from the .svg beside it
+
+    def digests(self, text: str) -> dict:
+        files = hashlib.sha256()
+        for path, file in self.files.items():
+            files.update(path.encode() + file.read_bytes())
+        return {"scenario": hashlib.sha256(text.encode()).hexdigest(), "files": files.hexdigest()}
 
 
-def digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def digests(text: str) -> dict:
-    return {"scenario": digest(text.encode()), "thumbnail": digest(THUMBNAIL.read_bytes())}
+PLAY = Output("StrokerPlay", "thumbnail.png")
+HAND_MOUTH = Output("StrokerPlayHandMouth", "thumbnail-hand-mouth.png")
+OUTPUTS = [PLAY, HAND_MOUTH]
+PACKED = HERE / "out" / "packed.json"  # pack.py notes here what each .voxpak was made from
 
 
 def main():
-    text = build(MODULE / "Assets" / "actions.json")
-    if "--check" not in sys.argv:
-        OUT.parent.mkdir(exist_ok=True)
-        OUT.write_text(text, encoding="utf-8", newline="\n")
-    else:
-        packed = json.loads(PACKED.read_text(encoding="utf-8")) if PACKED.exists() else {}
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text or packed != digests(text):
+    import hand_mouth  # it uses this file
+    actions = json.loads((MODULE / "Assets" / "actions.json").read_text(encoding="utf-8"))["actions"]
+    texts = {PLAY: build(actions), HAND_MOUTH: hand_mouth.build(actions)}
+    packed = json.loads(PACKED.read_text(encoding="utf-8")) if PACKED.exists() else {}
+    for output, text in texts.items():
+        if "--check" not in sys.argv:
+            output.json.parent.mkdir(exist_ok=True)
+            output.json.write_text(text, encoding="utf-8", newline="\n")
+        elif (not output.json.exists() or output.json.read_text(encoding="utf-8") != text
+              or packed.get(output.name) != output.digests(text)):
             raise SystemExit("Out of date, run scenario/build_scenario.py and scenario/pack.py")
-    print(f"Scenario {VERSION}: OK")
+        print(f"{output.name} {VERSION}: OK")
 
 
 if __name__ == "__main__":

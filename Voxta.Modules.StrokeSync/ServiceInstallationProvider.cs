@@ -7,13 +7,13 @@ using Voxta.Common.Reporting;
 namespace Voxta.Modules.StrokeSync;
 
 /// <summary>
-/// Puts the scenario in the account's library, when it installs the module and when the module updates. Voxta writes
+/// Puts the scenarios in the account's library, when it installs the module and when the module updates. Voxta writes
 /// what is missing or has another version, and keeps a scenario that the user edited.
 /// </summary>
 public class ServiceInstallationProvider(IAppResourceDeployer deployer) : IServiceInstallationProvider
 {
     // A package, not DeployScenarioAsync: that one refuses scenarios made for Voxta's own chat page.
-    public const string Package = "StrokerPlay.voxpak";
+    public static readonly string[] Packages = ["StrokerPlay.voxpak", "StrokerPlayHandMouth.voxpak"];
 
     public async Task ConfigureModuleAsync(
         IAuthenticationContext auth,
@@ -21,10 +21,13 @@ public class ServiceInstallationProvider(IAppResourceDeployer deployer) : IServi
         IDeferredReporter reporter,
         CancellationToken cancellationToken)
     {
-        await using var package = typeof(ServiceInstallationProvider).Assembly.GetManifestResourceStream(Package)
-                                  ?? throw new InvalidOperationException($"{Package} is missing from the module");
-        var result = await deployer.DeployPackageAsync(auth.UserId, package, cancellationToken);
-        reporter.Info($"{Package}: {result}");
+        foreach (var name in Packages)
+        {
+            await using var package = typeof(ServiceInstallationProvider).Assembly.GetManifestResourceStream(name)
+                                      ?? throw new InvalidOperationException($"{name} is missing from the module");
+            var result = await deployer.DeployPackageAsync(auth.UserId, package, cancellationToken);
+            reporter.Info($"{name}: {result}");
+        }
     }
 
     public Task InstallSharedResourcesAsync(
