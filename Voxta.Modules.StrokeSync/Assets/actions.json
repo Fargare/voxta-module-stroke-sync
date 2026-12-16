@@ -1,0 +1,421 @@
+{
+  "_note": [
+    "動きの定義（ストローク機器用）。名前はシナリオと共通なので、変えたらシナリオを入れ直してください。",
+    "Motion definitions for strokers. Names are shared with the scenario; reinstall the scenario after renaming.",
+    "segments: seconds / hz（往復/秒 strokes per second。[始め,終わり] で変化）/ min・max（0-100 の範囲 range）/ up（上がる時間の割合 share of time going up）/ pause",
+    "repeat / shuffle / duration + then / breath（息遣いの激しさ 0-100 breath intensity）"
+  ],
+  "actions": [
+    {
+      "name": "toy_keep",
+      "description": "Nothing about the physical pace changed in this message; the current rhythm simply continues.",
+      "keep": true
+    },
+    {
+      "name": "toy_stop",
+      "description": "The character stops moving, pauses, teases by withholding, or the intimate moment is over."
+    },
+    {
+      "name": "toy_tease",
+      "description": "Light, teasing touch: the character barely touches, strokes only the tip, or moves very slowly and playfully.",
+      "segments": [
+        {
+          "seconds": 8,
+          "hz": 0.35,
+          "min": 62,
+          "max": 95
+        },
+        {
+          "seconds": 6,
+          "hz": 0.25,
+          "min": 72,
+          "max": 100,
+          "up": 0.6
+        },
+        {
+          "seconds": 5,
+          "hz": 0.45,
+          "min": 58,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "name": "toy_tip",
+      "description": "Quick, short flicks focused only on the tip / head; the character plays with the most sensitive part.",
+      "segments": [
+        {
+          "seconds": 6,
+          "hz": 1.4,
+          "min": 76,
+          "max": 100
+        },
+        {
+          "seconds": 4,
+          "hz": 0.9,
+          "min": 70,
+          "max": 100,
+          "up": 0.55
+        },
+        {
+          "seconds": 5,
+          "hz": 1.2,
+          "min": 80,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "toy_slow",
+      "description": "Slow, deep, gentle and sensual movement; the character takes their time.",
+      "segments": [
+        {
+          "seconds": 10,
+          "hz": 0.45,
+          "min": 10,
+          "max": 90
+        },
+        {
+          "seconds": 8,
+          "hz": 0.35,
+          "min": 0,
+          "max": 95,
+          "up": 0.6
+        },
+        {
+          "seconds": 8,
+          "hz": 0.55,
+          "min": 20,
+          "max": 85
+        }
+      ]
+    },
+    {
+      "name": "toy_deep_slow",
+      "description": "Very slow, full-length strokes from base to tip, lingering at the top; long, deliberate, worshipful strokes.",
+      "segments": [
+        {
+          "seconds": 12,
+          "hz": 0.25,
+          "min": 0,
+          "max": 100,
+          "up": 0.6
+        },
+        {
+          "seconds": 8,
+          "hz": 0.2,
+          "min": 0,
+          "max": 100,
+          "up": 0.66
+        },
+        {
+          "seconds": 6,
+          "hz": 0.3,
+          "min": 5,
+          "max": 95,
+          "up": 0.55
+        }
+      ]
+    },
+    {
+      "name": "toy_base",
+      "description": "Short, deep strokes at the base; the character takes it all the way in and grinds there.",
+      "segments": [
+        {
+          "seconds": 8,
+          "hz": 0.9,
+          "min": 0,
+          "max": 35
+        },
+        {
+          "seconds": 6,
+          "hz": 0.6,
+          "min": 0,
+          "max": 25
+        },
+        {
+          "seconds": 6,
+          "hz": 1.1,
+          "min": 0,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "name": "toy_medium",
+      "description": "Steady, rhythmic movement at a moderate pace; things are heating up.",
+      "segments": [
+        {
+          "seconds": 10,
+          "hz": 0.8,
+          "min": 10,
+          "max": 90
+        },
+        {
+          "seconds": 8,
+          "hz": 0.95,
+          "min": 5,
+          "max": 85
+        },
+        {
+          "seconds": 8,
+          "hz": 0.7,
+          "min": 15,
+          "max": 95,
+          "up": 0.55
+        }
+      ]
+    },
+    {
+      "name": "toy_riding",
+      "description": "Riding / bouncing rhythm: slowly rising up and dropping down hard, like the character is riding on top.",
+      "segments": [
+        {
+          "seconds": 10,
+          "hz": 0.75,
+          "min": 5,
+          "max": 95,
+          "up": 0.68
+        },
+        {
+          "seconds": 6,
+          "hz": 0.6,
+          "min": 0,
+          "max": 100,
+          "up": 0.7
+        },
+        {
+          "seconds": 8,
+          "hz": 0.85,
+          "min": 10,
+          "max": 90,
+          "up": 0.65
+        }
+      ]
+    },
+    {
+      "name": "toy_wave",
+      "description": "Rolling waves: the pace keeps swelling from slow to fast and easing back, over and over.",
+      "segments": [
+        {
+          "seconds": 10,
+          "hz": [
+            0.4,
+            1.5
+          ],
+          "min": 8,
+          "max": 92
+        },
+        {
+          "seconds": 10,
+          "hz": [
+            1.5,
+            0.4
+          ],
+          "min": 8,
+          "max": 92
+        }
+      ]
+    },
+    {
+      "name": "toy_pulse",
+      "description": "Bursts: short rushes of fast strokes alternating with slower ones, a pulsing rhythm.",
+      "segments": [
+        {
+          "seconds": 3,
+          "hz": 1.6,
+          "min": 5,
+          "max": 95
+        },
+        {
+          "seconds": 3,
+          "hz": 0.6,
+          "min": 10,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "name": "toy_build_up",
+      "description": "Gradually building up: starting slow and steadily accelerating, pushing toward the edge.",
+      "repeat": false,
+      "segments": [
+        {
+          "seconds": 50,
+          "hz": [
+            0.4,
+            1.8
+          ],
+          "min": 5,
+          "max": 95
+        },
+        {
+          "seconds": 0,
+          "hz": 1.8,
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "toy_fast",
+      "description": "Fast and eager movement; the character speeds up, is excited and passionate.",
+      "segments": [
+        {
+          "seconds": 10,
+          "hz": 1.4,
+          "min": 5,
+          "max": 95
+        },
+        {
+          "seconds": 6,
+          "hz": 1.6,
+          "min": 0,
+          "max": 90
+        },
+        {
+          "seconds": 8,
+          "hz": 1.3,
+          "min": 10,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "toy_edging",
+      "description": "Edging / denial: the character brings the user close with fast strokes, then suddenly stops and holds still, then starts again.",
+      "breath": 75,
+      "segments": [
+        {
+          "seconds": 10,
+          "hz": [
+            1.1,
+            1.8
+          ],
+          "min": 5,
+          "max": 95
+        },
+        {
+          "seconds": 7,
+          "pause": true
+        }
+      ]
+    },
+    {
+      "name": "toy_playful",
+      "description": "Unpredictable and playful: the character keeps changing speed and depth on a whim, keeping the user guessing.",
+      "shuffle": true,
+      "segments": [
+        {
+          "seconds": 4,
+          "hz": 0.45,
+          "min": 10,
+          "max": 90
+        },
+        {
+          "seconds": 3,
+          "hz": 1.5,
+          "min": 60,
+          "max": 100
+        },
+        {
+          "seconds": 4,
+          "hz": 0.9,
+          "min": 10,
+          "max": 90
+        },
+        {
+          "seconds": 3,
+          "hz": 1.2,
+          "min": 0,
+          "max": 40
+        },
+        {
+          "seconds": 2,
+          "pause": true
+        },
+        {
+          "seconds": 5,
+          "hz": [
+            0.6,
+            1.4
+          ],
+          "min": 10,
+          "max": 90
+        }
+      ]
+    },
+    {
+      "name": "toy_intense",
+      "description": "Maximum intensity: wild, rough, as fast and hard as possible, approaching climax.",
+      "segments": [
+        {
+          "seconds": 8,
+          "hz": 1.9,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "seconds": 5,
+          "hz": 2.1,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "seconds": 6,
+          "hz": 1.8,
+          "min": 5,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "toy_squeeze",
+      "description": "Holding deep and squeezing: the character keeps it deep inside / tight at the base with tiny, quick movements.",
+      "segments": [
+        {
+          "seconds": 6,
+          "hz": 1.8,
+          "min": 0,
+          "max": 14
+        },
+        {
+          "seconds": 4,
+          "hz": 1.4,
+          "min": 0,
+          "max": 10
+        },
+        {
+          "seconds": 5,
+          "hz": 2.0,
+          "min": 0,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "name": "toy_climax",
+      "description": "The user or the character reaches orgasm / climax right now.",
+      "breath": 100,
+      "duration": 15,
+      "then": "toy_afterglow",
+      "stroke": {
+        "hz": 2.2,
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "name": "toy_afterglow",
+      "description": "Calm afterglow: the character slows down to a very gentle, lingering motion after climax.",
+      "breath": 35,
+      "duration": 20,
+      "then": "toy_stop",
+      "stroke": {
+        "hz": 0.22,
+        "min": 40,
+        "max": 80
+      }
+    }
+  ]
+}

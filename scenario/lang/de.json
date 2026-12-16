@@ -1,0 +1,83 @@
+{
+  "buttons": {
+    "toy_insert": "🍆 Eindringen",
+    "toy_pull_out": "🌙 Herausziehen",
+    "toy_stop": "⏹ Stopp",
+    "toy_slow": "🐢 Langsam",
+    "toy_medium": "🎵 Gleichmäßig",
+    "toy_fast": "⚡ Schnell",
+    "toy_intense": "🔥 Heftig",
+    "toy_wave": "🌊 Wellen",
+    "toy_edging": "⏳ Edging",
+    "toy_kiss": "💋 Küssen",
+    "meter_up": "➕ Erregung",
+    "meter_down": "➖ Erregung",
+    "climax": "💦 Kommen",
+    "missing": "⚠️ Stroke Sync ist aus (im Tab „Augmentations“ hinzufügen)"
+  },
+  "notes": {
+    "toy_insert": "({{ user }} packt {{ char }} an den Hüften, zieht sie herunter und dringt ganz tief in sie ein. Langsam beginnen die beiden, sich zu bewegen.)",
+    "toy_pull_out": "({{ user }} hebt sanft {{ char }}s Hüften an und gleitet langsam ganz aus ihr heraus. Sie bleibt rittlings auf ihm sitzen.)",
+    "toy_stop": "({{ user }} packt {{ char }} an den Hüften, hält sie fest und hört auf, sich zu bewegen.)",
+    "toy_slow": "({{ user }} hält {{ char }} an den Hüften und beginnt, langsam und tief von unten in sie zu stoßen.)",
+    "toy_medium": "({{ user }} beginnt, in gleichmäßigem Rhythmus von unten in {{ char }} zu stoßen.)",
+    "toy_fast": "({{ user }} greift {{ char }} fester an den Hüften und stößt von unten plötzlich viel schneller zu.)",
+    "toy_intense": "({{ user }} packt {{ char }} hart an den Hüften und beginnt, mit aller Kraft von unten in sie zu stoßen.)",
+    "toy_wave": "({{ user }} beginnt, sein Tempo von unten in Wellen zu ändern: schnell, dann langsam, dann wieder schnell.)",
+    "toy_edging": "({{ user }} beginnt, immer wieder heftig bis kurz vor den Höhepunkt zu stoßen und dann abrupt innezuhalten.)",
+    "toy_kiss": "({{ user }} zieht {{ char }} an sich und küsst sie innig.)",
+    "climax": "(In dem Moment, als {{ user }} {{ char }}s Hüften herunterzieht und ganz tief zustößt, erreichen beide gemeinsam ihre Grenze. {{ user }} kommt in ihr, und auch {{ char }} kommt, am ganzen Körper zitternd. Die Bewegung hört auf.)",
+    "climax_outside": "(Noch bevor er in ihr ist, treibt allein die Reibung beide gemeinsam über die Grenze. {{ user }} kommt unter {{ char }}, und auch sie kommt, am ganzen Körper zitternd.)",
+    "climax_again": "(Noch empfindlich vom letzten Mal, zieht {{ user }} {{ char }}s Hüften herunter und stößt ganz tief zu, und wieder kommen beide gemeinsam. {{ user }} kommt erneut in ihr, und {{ char }} kommt noch heftiger als zuvor, am ganzen Körper bebend. Die Bewegung hört auf.)",
+    "climax_outside_again": "(Ihre Körper sind vom letzten Mal noch so empfindlich, dass allein die Reibung beide wieder über die Grenze treibt. {{ user }} kommt noch einmal unter {{ char }}, und auch sie kommt zitternd ein weiteres Mal.)"
+  },
+  "react": {
+    "30": "(Beide spüren es jetzt richtig. Reagiere darauf.)",
+    "60": "(Beide nähern sich dem Höhepunkt. Reagiere darauf.)",
+    "80": "(Beide sind kurz davor zu kommen und halten sich verzweifelt zurück. Reagiere darauf.)"
+  },
+  "react_again": {
+    "30": "(Die beiden sind vorhin schon zusammen gekommen, und ihre empfindlichen Körper spüren es jetzt wieder. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.)",
+    "60": "(Die beiden sind vorhin schon zusammen gekommen und nähern sich nun wieder dem Höhepunkt. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.)",
+    "80": "(Die beiden sind vorhin schon zusammen gekommen, stehen nun wieder kurz davor und halten sich verzweifelt zurück. Reagiere darauf und behalte den früheren Höhepunkt im Sinn.)"
+  },
+  "reply_style": "Regel zur Antwortlänge: Jede Antwort von {{ char }} besteht insgesamt aus höchstens ZWEI Sätzen (gesprochene Worte und beschriebene Handlungen zusammen). Schreibe niemals einen dritten Satz.",
+  "window": {
+    "title": "Stroke Sync",
+    "meter": "Erregung",
+    "status": "Status",
+    "pace": "Bewegung",
+    "notInserted": "noch nicht eingedrungen (sie sitzt rittlings auf dir)",
+    "pulledOut": "herausgezogen (sie sitzt rittlings auf dir)",
+    "hint": "Bei 100 kommt ihr beide, und die Bewegung stoppt",
+    "recovering": "Ihr seid zusammen gekommen. Erholung: {0} s",
+    "link": {
+      "label": "Gerät",
+      "missing": "Stroke Sync läuft nicht. Füge es im Tab „Augmentations“ des Charakters hinzu und starte dann einen neuen Chat",
+      "noserver": "Keine Verbindung zu Intiface. Öffne Intiface Central und starte den Server",
+      "nodevice": "Mit Intiface ist kein Stroker verbunden. Prüfe, ob das Gerät eingeschaltet und verbunden ist",
+      "test": "Testmodus: Das Gerät bewegt sich nicht. Wähle in den Moduleinstellungen unter „Device“ Intiface aus, um es zu nutzen",
+      "taken": "Ein anderer Chat nutzt das Gerät. Um es hier zu nutzen, schließe diesen Chat und öffne ihn erneut"
+    }
+  },
+  "paces": {
+    "toy_stop": "gestoppt",
+    "toy_tease": "Necken an der Spitze",
+    "toy_tip": "schnell an der Spitze",
+    "toy_slow": "langsam und tief",
+    "toy_deep_slow": "sehr langsam, volle Länge",
+    "toy_base": "tief an der Wurzel",
+    "toy_medium": "gleichmäßig",
+    "toy_riding": "Reitrhythmus",
+    "toy_wave": "Wellen",
+    "toy_pulse": "schnell und langsam im Wechsel",
+    "toy_build_up": "schneller werdend",
+    "toy_fast": "schnell",
+    "toy_edging": "Edging",
+    "toy_playful": "verspielt",
+    "toy_intense": "heftig",
+    "toy_squeeze": "eng an der Wurzel",
+    "toy_climax": "Höhepunkt",
+    "toy_afterglow": "Nachglühen"
+  }
+}

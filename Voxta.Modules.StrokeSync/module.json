@@ -1,0 +1,9 @@
+{
+  "id": "Voxta.Modules.StrokeSync",
+  "version": "1.0.0",
+  "author": "fargare",
+  "voxta": ">=1.13.1",
+  "label": "Stroke Sync",
+  "category": "Devices",
+  "description": "Moves a stroker (The Handy and other Intiface stroke devices) in step with the chat."
+}

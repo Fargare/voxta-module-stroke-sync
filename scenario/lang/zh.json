@@ -1,0 +1,83 @@
+{
+  "buttons": {
+    "toy_insert": "🍆 插入",
+    "toy_pull_out": "🌙 拔出",
+    "toy_stop": "⏹ 停止",
+    "toy_slow": "🐢 慢慢来",
+    "toy_medium": "🎵 匀速",
+    "toy_fast": "⚡ 加快",
+    "toy_intense": "🔥 激烈",
+    "toy_wave": "🌊 波浪",
+    "toy_edging": "⏳ 寸止",
+    "toy_kiss": "💋 接吻",
+    "meter_up": "➕ 快感",
+    "meter_down": "➖ 快感",
+    "climax": "💦 高潮",
+    "missing": "⚠️ Stroke Sync 未启用（请在 Augmentations 标签页添加）"
+  },
+  "notes": {
+    "toy_insert": "（{{ user }}抓住{{ char }}的腰往下一拉，整根插到了最深处。两人开始慢慢动起来。）",
+    "toy_pull_out": "（{{ user }}轻轻托起{{ char }}的腰，慢慢地从她体内完全抽了出来。{{ char }}仍然跨坐在他身上。）",
+    "toy_stop": "（{{ user }}抓住{{ char }}的腰按住她，自己停下了动作。）",
+    "toy_slow": "（{{ user }}搂着{{ char }}的腰，开始从下面缓慢而深入地向上顶。）",
+    "toy_medium": "（{{ user }}开始以稳定的节奏从下面向上顶{{ char }}。）",
+    "toy_fast": "（{{ user }}抓紧{{ char }}的腰，从下面顶弄的速度一下子加快了。）",
+    "toy_intense": "（{{ user }}牢牢抓住{{ char }}的腰，开始从下面用尽全力猛烈地向上顶。）",
+    "toy_wave": "（{{ user }}开始像波浪一样变换从下面顶弄的速度，时快时慢。）",
+    "toy_edging": "（{{ user }}开始反复地猛烈顶到快要高潮，然后突然停住。）",
+    "toy_kiss": "（{{ user }}把{{ char }}拉进怀里，深深地吻了她。）",
+    "climax": "（{{ user }}拉下{{ char }}的腰、一顶到底的瞬间，两人同时到达了极限。{{ user }}射在了她体内，{{ char }}也全身颤抖着高潮了。动作停了下来。）",
+    "climax_outside": "（明明还没有插入，光是互相摩擦的触感就让两人同时到达了极限。{{ user }}在{{ char }}身下射了出来，{{ char }}也全身颤抖着高潮了。）",
+    "climax_again": "（身体还残留着刚才高潮的余韵，格外敏感。{{ user }}拉下{{ char }}的腰、一顶到底的瞬间，两人又一次同时到达了极限。{{ user }}再次射在了她体内，{{ char }}比刚才颤抖得更厉害地高潮了。动作停了下来。）",
+    "climax_outside_again": "（身体还残留着刚才高潮的余韵，格外敏感，光是互相摩擦就让两人又一次到达了极限。{{ user }}在{{ char }}身下再次射了出来，{{ char }}也又一次全身颤抖着高潮了。）"
+  },
+  "react": {
+    "30": "（两人都开始觉得相当舒服了。请对此作出反应。）",
+    "60": "（两人都快要接近高潮了。请对此作出反应。）",
+    "80": "（两人都已经到了高潮边缘，正在拼命忍耐。请对此作出反应。）"
+  },
+  "react_again": {
+    "30": "（两人之前已经一起高潮过，敏感的身体又开始觉得舒服了。请记着刚才的高潮，对此作出反应。）",
+    "60": "（两人之前已经一起高潮过，现在又快要接近高潮了。请记着刚才的高潮，对此作出反应。）",
+    "80": "（两人之前已经一起高潮过，现在又到了高潮边缘，正在拼命忍耐。请记着刚才的高潮，对此作出反应。）"
+  },
+  "reply_style": "回复长度规则：{{ char }}的每次回复，台词和动作描写合计最多两句话。绝对不要写第三句。",
+  "window": {
+    "title": "Stroke Sync",
+    "meter": "快感",
+    "status": "状态",
+    "pace": "当前动作",
+    "notInserted": "尚未插入（她跨坐在你身上）",
+    "pulledOut": "已拔出（她跨坐在你身上）",
+    "hint": "到 100 时两人一起高潮，动作停止",
+    "recovering": "两人一起高潮了。恢复还需 {0} 秒",
+    "link": {
+      "label": "设备",
+      "missing": "Stroke Sync 没有运行。请在角色的 Augmentations 标签页中添加，然后开始新的聊天",
+      "noserver": "无法连接 Intiface。请打开 Intiface Central 并启动服务器",
+      "nodevice": "Intiface 没有连接活塞类设备。请检查设备的电源和连接",
+      "test": "当前为测试模式，设备不会动。要使用设备，请在模块设置的 Device 中选择 Intiface",
+      "taken": "另一个聊天正在使用设备。要在这里使用，请关闭并重新打开此聊天"
+    }
+  },
+  "paces": {
+    "toy_stop": "停止",
+    "toy_tease": "在顶端挑逗",
+    "toy_tip": "顶端快速小幅",
+    "toy_slow": "缓慢深入",
+    "toy_deep_slow": "极慢全程",
+    "toy_base": "根部深处",
+    "toy_medium": "匀速",
+    "toy_riding": "骑乘节奏",
+    "toy_wave": "波浪",
+    "toy_pulse": "快慢交替",
+    "toy_build_up": "逐渐加快",
+    "toy_fast": "快速",
+    "toy_edging": "寸止",
+    "toy_playful": "随心所欲",
+    "toy_intense": "激烈",
+    "toy_squeeze": "根部夹紧",
+    "toy_climax": "高潮",
+    "toy_afterglow": "余韵"
+  }
+}

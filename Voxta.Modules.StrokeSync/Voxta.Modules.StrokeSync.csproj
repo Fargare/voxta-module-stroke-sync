@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <!-- Dependencies next to the DLL, so Voxta can load the build folder as a dev folder. -->
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- The oldest Voxta you support (module.json "voxta"). Voxta provides it at runtime. -->
+        <PackageReference Include="Voxta.Sdk.Modules" Version="1.13.1" ExcludeAssets="runtime" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Logging. Voxta already runs on this framework, so nothing is copied. -->
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Assets\actions.json" />
+        <EmbeddedResource Include="Assets\logo.svg" />
+        <!-- Written by scenario/build_scenario.py, then scenario/pack.py -->
+        <EmbeddedResource Include="Assets\StrokerPlay.voxpak" LogicalName="StrokerPlay.voxpak" WithCulture="false" />
+    </ItemGroup>
+
+</Project>

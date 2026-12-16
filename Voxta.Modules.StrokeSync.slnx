@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/Voxta.Modules.StrokeSync.Tests/Voxta.Modules.StrokeSync.Tests.csproj" />
+  </Folder>
+  <Project Path="Voxta.Modules.StrokeSync/Voxta.Modules.StrokeSync.csproj" />
+</Solution>

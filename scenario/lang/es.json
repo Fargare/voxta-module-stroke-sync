@@ -1,0 +1,83 @@
+{
+  "buttons": {
+    "toy_insert": "🍆 Penetrar",
+    "toy_pull_out": "🌙 Sacarla",
+    "toy_stop": "⏹ Parar",
+    "toy_slow": "🐢 Despacio",
+    "toy_medium": "🎵 Constante",
+    "toy_fast": "⚡ Rápido",
+    "toy_intense": "🔥 Intenso",
+    "toy_wave": "🌊 Olas",
+    "toy_edging": "⏳ Edging",
+    "toy_kiss": "💋 Besar",
+    "meter_up": "➕ Placer",
+    "meter_down": "➖ Placer",
+    "climax": "💦 Correrse",
+    "missing": "⚠️ Stroke Sync está desactivado (añádelo en la pestaña Augmentations)"
+  },
+  "notes": {
+    "toy_insert": "({{ user }} agarra a {{ char }} por las caderas, tira de ella hacia abajo y la penetra hasta el fondo. Los dos empiezan a moverse despacio.)",
+    "toy_pull_out": "({{ user }} levanta con suavidad las caderas de {{ char }} y sale de ella despacio, por completo. Ella sigue a horcajadas sobre él.)",
+    "toy_stop": "({{ user }} agarra a {{ char }} por las caderas, la sujeta y deja de moverse.)",
+    "toy_slow": "({{ user }} sujeta a {{ char }} por las caderas y empieza a embestirla desde abajo, lento y profundo.)",
+    "toy_medium": "({{ user }} empieza a embestir a {{ char }} desde abajo con un ritmo constante.)",
+    "toy_fast": "({{ user }} aprieta las caderas de {{ char }} y acelera de golpe sus embestidas desde abajo.)",
+    "toy_intense": "({{ user }} agarra con fuerza las caderas de {{ char }} y empieza a embestirla desde abajo con todas sus fuerzas.)",
+    "toy_wave": "({{ user }} empieza a variar el ritmo desde abajo en oleadas: rápido, luego lento, luego rápido otra vez.)",
+    "toy_edging": "({{ user }} empieza a embestir con fuerza hasta el borde del orgasmo y a detenerse en seco, una y otra vez.)",
+    "toy_kiss": "({{ user }} atrae a {{ char }} hacia sí y la besa profundamente.)",
+    "climax": "(En el momento en que {{ user }} tira de las caderas de {{ char }} y la penetra hasta el fondo, los dos llegan juntos al límite. {{ user }} se corre dentro de ella y {{ char }} también se corre, temblando de pies a cabeza. El movimiento se detiene.)",
+    "climax_outside": "(Antes incluso de estar dentro de ella, el simple roce los lleva juntos al límite. {{ user }} se corre debajo de {{ char }}, y ella también se corre, temblando de pies a cabeza.)",
+    "climax_again": "(Todavía sensibles por la vez anterior, los dos vuelven a llegar juntos al límite cuando {{ user }} tira de las caderas de {{ char }} y la penetra hasta el fondo. {{ user }} se corre otra vez dentro de ella y {{ char }} se corre con más fuerza que antes, estremeciéndose entera. El movimiento se detiene.)",
+    "climax_outside_again": "(Sus cuerpos siguen tan sensibles por la vez anterior que el simple roce los lleva de nuevo al límite. {{ user }} se corre una vez más debajo de {{ char }}, y ella también vuelve a correrse, temblando.)"
+  },
+  "react": {
+    "30": "(Los dos empiezan a sentir mucho placer. Reacciona a ello.)",
+    "60": "(Los dos se acercan al orgasmo. Reacciona a ello.)",
+    "80": "(Los dos están al borde del orgasmo, conteniéndose desesperadamente. Reacciona a ello.)"
+  },
+  "react_again": {
+    "30": "(Ya se han corrido juntos antes, y sus cuerpos sensibles vuelven a sentir placer. Reacciona a ello teniendo presente ese orgasmo anterior.)",
+    "60": "(Ya se han corrido juntos antes, y los dos se acercan de nuevo al orgasmo. Reacciona a ello teniendo presente ese orgasmo anterior.)",
+    "80": "(Ya se han corrido juntos antes, y los dos están otra vez al borde, conteniéndose desesperadamente. Reacciona a ello teniendo presente ese orgasmo anterior.)"
+  },
+  "reply_style": "Regla de longitud: cada respuesta de {{ char }} tiene como máximo DOS frases en total (sumando lo que dice y las acciones descritas). Nunca escribas una tercera frase.",
+  "window": {
+    "title": "Stroke Sync",
+    "meter": "Placer",
+    "status": "Estado",
+    "pace": "Movimiento",
+    "notInserted": "aún no estás dentro (ella está a horcajadas sobre ti)",
+    "pulledOut": "fuera (ella está a horcajadas sobre ti)",
+    "hint": "Al llegar a 100 os corréis los dos y el movimiento se detiene",
+    "recovering": "Os habéis corrido juntos. Recuperación: {0} s",
+    "link": {
+      "label": "Dispositivo",
+      "missing": "Stroke Sync no está activo. Añádelo en la pestaña Augmentations del personaje y empieza un chat nuevo",
+      "noserver": "No se puede conectar con Intiface. Abre Intiface Central e inicia su servidor",
+      "nodevice": "No hay ningún stroker conectado a Intiface. Comprueba que el dispositivo esté encendido y conectado",
+      "test": "Modo de prueba: el dispositivo no se mueve. Para usarlo, elige Intiface en Device, en los ajustes del módulo",
+      "taken": "Otro chat está usando el dispositivo. Para usarlo aquí, cierra este chat y vuelve a abrirlo"
+    }
+  },
+  "paces": {
+    "toy_stop": "parado",
+    "toy_tease": "provocando la punta",
+    "toy_tip": "rápido en la punta",
+    "toy_slow": "lento y profundo",
+    "toy_deep_slow": "muy lento, recorrido completo",
+    "toy_base": "profundo en la base",
+    "toy_medium": "constante",
+    "toy_riding": "ritmo de cabalgada",
+    "toy_wave": "olas",
+    "toy_pulse": "ráfagas rápidas y lentas",
+    "toy_build_up": "cada vez más rápido",
+    "toy_fast": "rápido",
+    "toy_edging": "edging",
+    "toy_playful": "caprichoso",
+    "toy_intense": "intenso",
+    "toy_squeeze": "apretando en la base",
+    "toy_climax": "orgasmo",
+    "toy_afterglow": "después del orgasmo"
+  }
+}

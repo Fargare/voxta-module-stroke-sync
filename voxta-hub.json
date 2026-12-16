@@ -1,0 +1,10 @@
+{
+  "owner": "",
+  "modules": [
+    {
+      "id": "Voxta.Modules.StrokeSync",
+      "rating": "XXX",
+      "augmentations": ["stroke_sync"]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "buttons": {
+    "toy_insert": "🍆 Insert",
+    "toy_pull_out": "🌙 Pull out",
+    "toy_stop": "⏹ Stop",
+    "toy_slow": "🐢 Slow",
+    "toy_medium": "🎵 Steady",
+    "toy_fast": "⚡ Fast",
+    "toy_intense": "🔥 Intense",
+    "toy_wave": "🌊 Waves",
+    "toy_edging": "⏳ Edging",
+    "toy_kiss": "💋 Kiss",
+    "meter_up": "➕ Meter",
+    "meter_down": "➖ Meter",
+    "climax": "💦 Cum",
+    "missing": "⚠️ Stroke Sync is off (add it in the Augmentations tab)"
+  },
+  "notes": {
+    "toy_insert": "({{ user }} grabs {{ char }}'s hips, pulls her down, and pushes all the way inside her. They slowly start to move.)",
+    "toy_pull_out": "({{ user }} gently lifts {{ char }}'s hips and slowly slides all the way out of her. She stays straddling him.)",
+    "toy_stop": "({{ user }} grabs {{ char }}'s hips, holds her down, and stops moving.)",
+    "toy_slow": "({{ user }} holds {{ char }}'s hips and starts thrusting up into her, slow and deep.)",
+    "toy_medium": "({{ user }} starts thrusting up into {{ char }} at a steady rhythm.)",
+    "toy_fast": "({{ user }} grips {{ char }}'s hips and suddenly speeds up his thrusts from below.)",
+    "toy_intense": "({{ user }} grips {{ char }}'s hips hard and starts pounding up into her as hard as he can.)",
+    "toy_wave": "({{ user }} starts changing his pace from below in waves, fast, then slow, then fast again.)",
+    "toy_edging": "({{ user }} starts thrusting hard right to the edge, then stopping dead, over and over.)",
+    "toy_kiss": "({{ user }} pulls {{ char }} close and kisses her deeply.)",
+    "climax": "(The moment {{ user }} pulls {{ char }}'s hips down and thrusts all the way in, they both reach their limit together. {{ user }} comes inside her as {{ char }} climaxes, her whole body trembling. The motion stops.)",
+    "climax_outside": "(Even before he is inside her, the friction alone pushes them both over the edge together. {{ user }} comes beneath {{ char }} as she climaxes, her whole body trembling.)",
+    "climax_again": "(Still sensitive from the last time, {{ user }} pulls {{ char }}'s hips down and thrusts all the way in, and they both go over the edge together once again. {{ user }} comes inside her again as {{ char }} climaxes even harder than before, her whole body shaking. The motion stops.)",
+    "climax_outside_again": "(Their bodies are still so sensitive from the last time that the friction alone pushes them both over the edge again. {{ user }} comes beneath {{ char }} once more as she climaxes again, trembling.)"
+  },
+  "react": {
+    "30": "(Both of them are really starting to feel it. React to it.)",
+    "60": "(Both of them are getting close to climax. React to it.)",
+    "80": "(Both of them are right on the edge, desperately holding back. React to it.)"
+  },
+  "react_again": {
+    "30": "(They have already come together before, and their sensitive bodies are starting to feel it again. React to it, with that earlier climax in mind.)",
+    "60": "(They have already come together before, and both are getting close to climax again. React to it, with that earlier climax in mind.)",
+    "80": "(They have already come together before, and both are right on the edge again, desperately holding back. React to it, with that earlier climax in mind.)"
+  },
+  "reply_style": "Reply length rule: every reply from {{ char }} is at most TWO sentences in total (spoken words and described actions combined). Never write a third sentence.",
+  "window": {
+    "title": "Stroke Sync",
+    "meter": "Climax",
+    "status": "Status",
+    "pace": "Motion",
+    "notInserted": "not inside yet (she is straddling you)",
+    "pulledOut": "pulled out (she is straddling you)",
+    "hint": "At 100 you both come and the motion stops",
+    "recovering": "You came together. Recovering: {0}s",
+    "link": {
+      "label": "Device",
+      "missing": "Stroke Sync is not running. Add it in the character's Augmentations tab, then start a new chat",
+      "noserver": "Cannot connect to Intiface. Open Intiface Central and start its server",
+      "nodevice": "No stroker is connected to Intiface. Check that the device is on and connected",
+      "test": "Test mode: the device does not move. To use it, choose Intiface under Device in the module settings",
+      "taken": "Another chat is using the device. To use it here, close this chat and open it again"
+    }
+  },
+  "paces": {
+    "toy_stop": "stopped",
+    "toy_tease": "teasing the tip",
+    "toy_tip": "quick tip strokes",
+    "toy_slow": "slow and deep",
+    "toy_deep_slow": "very slow, full length",
+    "toy_base": "deep at the base",
+    "toy_medium": "steady",
+    "toy_riding": "riding rhythm",
+    "toy_wave": "waves",
+    "toy_pulse": "fast/slow bursts",
+    "toy_build_up": "building up",
+    "toy_fast": "fast",
+    "toy_edging": "edging",
+    "toy_playful": "playful",
+    "toy_intense": "intense",
+    "toy_squeeze": "squeezing at the base",
+    "toy_climax": "climax",
+    "toy_afterglow": "afterglow"
+  }
+}
