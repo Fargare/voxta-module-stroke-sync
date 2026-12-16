@@ -111,11 +111,6 @@ Keep your device's own power button within reach. This is hobby software with no
 The module talks only to Voxta and to the Intiface address in its settings, which is your own PC by default. It sends
 nothing anywhere else.
 
-## The Python version
-
-[voxta-stroke-sync](https://github.com/Fargare/voxta-stroke-sync) is the earlier version, a separate program next to
-Voxta. It can also play breathing sounds that you provide, which this module does not do. Do not run both at once.
-
 ## Development
 
 Needs the .NET SDK in `global.json`, plus Python and Node.js for the scenario.

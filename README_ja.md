@@ -108,11 +108,6 @@
 
 このモジュールが通信する相手は、Voxta と、設定した Intiface のアドレス（初期値は自分の PC）だけです。ほかには何も送りません。
 
-## Python 版
-
-[voxta-stroke-sync](https://github.com/Fargare/voxta-stroke-sync) は、Voxta とは別に動かす以前のプログラムです。用意した
-息の音を流す機能があり、こちらのモジュールにはまだありません。両方を同時に動かさないでください。
-
 ## 開発
 
 `global.json` にある .NET SDK と、シナリオ用に Python と Node.js が必要です。
