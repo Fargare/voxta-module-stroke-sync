@@ -135,7 +135,7 @@ To try a build, add the `Voxta.Modules.StrokeSync` folder under **Module Sources
 After a change to the scenario or the motions, raise `version` in `module.json`, then run `build_scenario.py`, `pack.py`
 and the build, in that order. Voxta only updates the scenario when the version changes.
 
-**Translations:** German, Spanish, French, Korean, Russian and Chinese were written by an AI and not checked by native
+**Translations:** English, German, Spanish, French, Korean, Russian and Chinese were written by an AI and not checked by native
 speakers. Corrections are welcome.
 
 ## License
